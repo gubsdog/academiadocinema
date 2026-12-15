@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Editor de e-mail · Academia do Cinema</title>
+<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<style>td,th,div,p,a,h1{font-family:Arial,Helvetica,sans-serif !important}</style>
+<![endif]-->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Raleway:ital,wght@0,400;0,700;1,400&family=Alexandria:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;padding:0;width:100%!important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+  table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0}
+  img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;display:block}
+  a{color:#FE2712}
+  .footer a{color:#F7F7F7!important;text-decoration:none}
+  @media only screen and (max-width:620px){
+    .container{width:100%!important}
+    .px{padding-left:24px!important;padding-right:24px!important}
+    .h1{font-size:26px!important;line-height:30px!important}
+    .stack{display:block!important;width:100%!important;text-align:left!important;padding:0 0 14px 0!important}
+    .hide-sm{display:none!important}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#EDEDED;">
+<!--EDITOR-->
+<style id="ed-css">
+#ed-bar{position:sticky;top:0;z-index:9;background:#191919;color:#F7F7F7;font:13px/1.4 Arial,sans-serif;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+#ed-bar b{font-weight:700;margin-right:6px}
+#ed-bar button{font:600 12px Arial,sans-serif;letter-spacing:.5px;padding:9px 14px;border-radius:4px;border:2px solid #F7F7F7;background:transparent;color:#F7F7F7;cursor:pointer}
+#ed-bar button.main{background:#FE2712;border-color:#FE2712}
+#ed-bar span{opacity:.7;font-size:12px}
+[contenteditable]:hover{outline:1px dashed #FE2712;outline-offset:6px}
+[contenteditable]:focus{outline:2px solid #0247FE;outline-offset:6px}
+</style>
+<div id="ed-bar"><b>Editor do e-mail</b><span>Clique no texto branco do meio para editar.</span>
+<button class="main" id="ed-copy">Copiar para colar no Gmail/Outlook</button>
+<button id="ed-dl">Baixar HTML</button>
+<span id="ed-msg"></span></div>
+<!--/EDITOR-->
+
+
+<!-- PRÉ-CABEÇALHO: texto que aparece ao lado do assunto na caixa de entrada. EDITE AQUI. -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#EDEDED;opacity:0;">
+  Resumo curto do e-mail, que aparece na caixa de entrada ao lado do assunto.
+  &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EDEDED;">
+<tr><td align="center" style="padding:32px 12px;">
+
+  <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#FFFFFF;">
+
+    <!-- ================= CABEÇALHO (fixo) ================= -->
+    <tr>
+      <td class="px" style="background-color:#191919;padding:30px 40px 26px 40px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td valign="middle" style="width:130px;">
+              <a href="https://gubsdog.github.io/academiadocinema/" target="_blank" style="text-decoration:none;">
+                <img src="https://gubsdog.github.io/academiadocinema/email/logo-ac-branco.png" width="126" height="70" alt="academia do cinema" style="display:block;width:126px;height:70px;border:0;color:#F7F7F7;font-family:Arial,sans-serif;font-size:16px;">
+              </a>
+            </td>
+            <td class="hide-sm" valign="bottom" align="right" style="font-family:'Alexandria',Arial,Helvetica,sans-serif;font-size:10px;line-height:14px;letter-spacing:2.2px;text-transform:uppercase;color:#8A8A8A;padding-bottom:4px;">
+              Cursos de cinema<br>e audiovisual
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <!-- régua cromática da marca (12 cores) -->
+    <tr>
+      <td style="font-size:0;line-height:0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td height="4" style="height:4px;background-color:#FE2712;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#A7194B;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#8601B0;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#3E01A4;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#0247FE;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#0291CD;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#66B132;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#D0E92B;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#FFFE32;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#F9BC02;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#FB9902;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="4" style="height:4px;background-color:#FD5308;font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td>
+    </tr>
+
+    <!-- ================= CORPO (editável) ================= -->
+    <tr>
+      <td class="px" data-edit="corpo" style="padding:44px 40px 12px 40px;font-family:'Raleway',Arial,Helvetica,sans-serif;font-size:15px;line-height:25px;color:#333333;">
+
+        <!-- EDITE AQUI: rótulo pequeno acima do título -->
+        <p style="margin:0 0 12px 0;font-family:'Alexandria',Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;letter-spacing:2.2px;text-transform:uppercase;color:#8A8A8A;">Comunicado</p>
+
+        <!-- EDITE AQUI: título -->
+        <h1 class="h1" style="margin:0;font-family:'Anton',Impact,'Arial Narrow Bold','Arial Black',sans-serif;font-weight:400;font-size:32px;line-height:36px;text-transform:uppercase;letter-spacing:0.3px;color:#191919;">Inscrições abertas<br>para a turma 2027</h1>
+
+        <!-- traço de destaque (troque a cor pela do curso, se quiser) -->
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 28px 0;"><tr><td width="44" height="3" style="width:44px;height:3px;background-color:#FE2712;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+
+        <!-- EDITE AQUI: texto -->
+        <p style="margin:0 0 16px 0;">Olá, <strong style="color:#191919;">Nome</strong>,</p>
+        <p style="margin:0 0 16px 0;">Este é o espaço para o texto do e-mail. Escreva aqui a mensagem principal, com parágrafos curtos e diretos. O modelo aceita <strong style="color:#191919;">negrito</strong>, <em>itálico</em> e <a href="https://gubsdog.github.io/academiadocinema/" target="_blank" style="color:#FE2712;text-decoration:underline;">links</a>.</p>
+        <p style="margin:0 0 16px 0;">As inscrições para os cursos gratuitos de Direção, Roteiro, Fotografia, Som, Montagem e Produção vão até o dia 31 de janeiro. As vagas são limitadas.</p>
+        <p style="margin:0 0 30px 0;">Bora fazer cinema?</p>
+
+        <!-- EDITE AQUI: botão (texto e link). Apague este bloco se não precisar. -->
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 36px 0;">
+          <tr>
+            <td align="center" bgcolor="#FE2712" style="background-color:#FE2712;border:2px solid #191919;border-radius:4px;">
+              <a href="https://gubsdog.github.io/academiadocinema/" target="_blank" style="display:inline-block;padding:13px 30px;font-family:'Alexandria',Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;">Inscreva-se</a>
+            </td>
+          </tr>
+        </table>
+
+        <!-- EDITE AQUI: assinatura -->
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 32px 0;">
+          <tr>
+            <td style="border-top:1px solid #191919;padding-top:10px;width:220px;font-family:'Raleway',Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;color:#191919;">
+              <strong>Nome Sobrenome</strong><br>
+              <span style="font-family:'Alexandria',Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#8A8A8A;">Coordenação pedagógica</span>
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+
+    <!-- ================= RODAPÉ (fixo) ================= -->
+    <tr>
+      <td class="px footer" style="background-color:#191919;padding:34px 40px 30px 40px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td class="stack" valign="top" style="width:33%;padding-right:12px;font-family:'Alexandria',Arial,Helvetica,sans-serif;font-size:11px;line-height:18px;color:#F7F7F7;">
+              <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8A8A8A;">Telefone</span><br>
+              (61) 0000-0000<br>(61) 90000-0000
+            </td>
+            <td class="stack" valign="top" style="width:40%;padding-right:12px;font-family:'Alexandria',Arial,Helvetica,sans-serif;font-size:11px;line-height:18px;color:#F7F7F7;">
+              <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8A8A8A;">E-mail</span><br>
+              <a href="mailto:contato@academiadocinema.com.br" style="color:#F7F7F7;text-decoration:none;">contato@academiadocinema.com.br</a>
+            </td>
+            <td class="stack" valign="top" style="width:27%;font-family:'Alexandria',Arial,Helvetica,sans-serif;font-size:11px;line-height:18px;color:#F7F7F7;">
+              <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#8A8A8A;">Online</span><br>
+              <a href="https://gubsdog.github.io/academiadocinema/" style="color:#F7F7F7;text-decoration:none;">academiadocinema.com.br</a><br>
+              <a href="https://www.instagram.com/academiadocinema" style="color:#F7F7F7;text-decoration:none;">@academiadocinema</a>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3" style="padding-top:22px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" style="height:1px;background-color:#3A3A3A;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3" style="padding-top:18px;font-family:'Raleway',Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#8A8A8A;">
+              Cursos gratuitos de cinema e audiovisual realizados com o apoio do Fundo de Apoio à Cultura do Distrito Federal (FAC-DF).<br>
+              Você recebeu este e-mail porque se cadastrou no site da Academia do Cinema. <a href="#descadastrar" style="color:#8A8A8A;text-decoration:underline;">Não quero mais receber</a>.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <!-- régua cromática final -->
+    <tr>
+      <td style="font-size:0;line-height:0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td height="6" style="height:6px;background-color:#FE2712;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#A7194B;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#8601B0;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#3E01A4;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#0247FE;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#0291CD;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#66B132;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#D0E92B;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#FFFE32;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#F9BC02;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#FB9902;font-size:0;line-height:0;">&nbsp;</td>
+          <td height="6" style="height:6px;background-color:#FD5308;font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td>
+    </tr>
+
+  </table>
+  <!--[if mso]></td></tr></table><![endif]-->
+
+</td></tr>
+</table>
+
+<script id="ed-js">
+(function(){
+  var corpo=document.querySelector('[data-edit]');corpo.setAttribute('contenteditable','true');
+  document.execCommand && document.execCommand('defaultParagraphSeparator',false,'p');
+  var msg=document.getElementById('ed-msg');
+  function clean(){
+    var d=document.documentElement.cloneNode(true);
+    d.querySelectorAll('#ed-bar,#ed-css,#ed-js').forEach(function(n){n.remove()});
+    d.querySelectorAll('[contenteditable]').forEach(function(n){n.removeAttribute('contenteditable')});
+    // parágrafos novos criados pelo navegador ganham o mesmo estilo dos outros
+    d.querySelectorAll('[data-edit] p:not([style])').forEach(function(p){p.setAttribute('style','margin:0 0 16px 0;')});
+    return d;
+  }
+  document.getElementById('ed-copy').onclick=function(){
+    var d=clean(); var bodyBg=d.querySelector('body > table');
+    var html=bodyBg.outerHTML;
+    var item=new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([bodyBg.innerText||''],{type:'text/plain'})});
+    navigator.clipboard.write([item]).then(function(){msg.textContent='Copiado. Cole na janela de novo e-mail (Ctrl+V).'},function(){msg.textContent='Não consegui copiar: use Baixar HTML.'});
+  };
+  document.getElementById('ed-dl').onclick=function(){
+    var d=clean(); var txt='<!DOCTYPE html>\n'+d.outerHTML;
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/html'}));a.download='email-academia-do-cinema.html';a.click();
+    msg.textContent='Arquivo baixado.';
+  };
+})();
+</script>
+</body>
+</html>
