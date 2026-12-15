@@ -3,665 +3,616 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Academia do Cinema</title>
+<title>Academia do Cinema · cursos gratuitos de cinema e audiovisual</title>
+<meta name="description" content="Cursos gratuitos de cinema e audiovisual, com apoio de instituições públicas e um filme no fim de cada turma.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Projeção — editorial brutalism after studio sites: giant grotesk headlines, image-first sections,
-   hairlines only above section titles, white / ink / brand-color backgrounds alternating. */
 :root{
-  --white:#ffffff;
-  --paper:#f3f1ec;      /* off-white for alternating light sections */
-  --ink:#0e0e0e;        /* dark sections and text on light */
-  --gray:#8a8a86;       /* secondary text, years, meta */
-  --amber:#f5b800;      /* projector light: main brand accent */
-  --violet:#8b00c9;     /* brand Roxo Claro, used as one full-color section */
-  --c-cursos:#0096d6; --c-filmes:#f2301b; --c-locadora:#ff5a00; --c-blog:#5bb534;
-  --sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --pad:clamp(16px,4.2vw,80px);
-  --max:1640px;
-  color-scheme:light;
+  color-scheme:dark;
+  --bg:#0c0b14;--ink:#efece6;--mute:#8f8b9e;--hair:rgba(239,236,230,.12);
+  --dir:#ff5a4e;--rot:#9b7bff;--fot:#ffc23d;--som:#2fd3b4;--mon:#4d8dff;--pro:#ff7eb6;
+  --c:var(--fot);--tint:transparent;
+  --serif:"Jost","Futura","Century Gothic",sans-serif;
+  --mono:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--serif);overflow-x:clip;transition:background-color 1.4s var(--ease)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120vmax 80vmax at 50% 120%,var(--tint),transparent 60%);transition:background 1.4s var(--ease)}
+a{color:inherit;text-decoration:none}
 img,svg{max-width:100%}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-p{margin:0}
-h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
-.display{font-size:clamp(40px,8.2vw,136px);line-height:.9;letter-spacing:-.045em}
-h1,.h1{font-size:clamp(48px,6.4vw,104px);line-height:.92;letter-spacing:-.04em}
-h2,.h2{font-size:clamp(34px,4.4vw,68px);line-height:.96;letter-spacing:-.035em}
-h3,.h3{font-size:clamp(21px,1.7vw,27px);line-height:1.1;letter-spacing:-.015em}
-.lead{font-size:clamp(18px,1.45vw,22px);line-height:1.45;max-width:46ch}
-.label{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.gray{color:var(--gray)}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.sec{padding:clamp(64px,8vw,128px) 0}
-.sec.tight{padding-top:clamp(40px,5vw,72px)}
-.dark{background:var(--ink);color:var(--white)}
-.dark .gray{color:#9a9a96}
-.paper{background:var(--paper)}
-.violet{background:var(--violet);color:var(--white)}
-.amber{background:var(--amber);color:var(--ink)}
-/* section title: the only rule on the page sits above it */
-.stitle{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1px solid currentColor;padding-top:14px;margin-bottom:clamp(28px,3vw,44px)}
-.stitle .left{display:grid;gap:10px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--sans);text-transform:uppercase;letter-spacing:.01em;text-decoration:none;padding:15px 20px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s}
-.btn::after{content:"→"}
-.btn:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.dark .btn:hover,.over .btn:hover,.violet .btn:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
-.btn.solid{background:var(--white);color:var(--ink);border-color:var(--white)}
-.btn.solid:hover{background:var(--amber);border-color:var(--amber)}
-.btn.black{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.btn.black:hover{background:var(--amber);color:var(--ink);border-color:var(--amber)}
-.tlink{font-size:16px;font-weight:500;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
-.tlink::after{content:" →"}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:1px solid var(--c);outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5vw,64px)}
+.lbl{font-family:var(--mono);font-size:13px;color:var(--mute);display:flex;align-items:center;gap:12px}
+.lbl::before{content:"";width:28px;height:1px;background:var(--k,var(--c));transition:background 1s}
+.band{position:relative;padding:clamp(80px,11vw,160px) max(6vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:52ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 24px;border:1px solid var(--c);border-radius:99px;font:500 14px var(--mono);position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),border-color 1s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:translateY(101%);transition:transform .5s var(--ease),background 1s}
+.btn:hover{color:var(--bg)}.btn:hover::before{transform:none}
+.link{position:relative;font:500 14px var(--mono);padding-bottom:6px;display:inline-block}
+.link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--k,var(--c));transform-origin:right;transition:transform .6s var(--ease)}
+.link:hover::after{animation:line 0.9s var(--ease)}
+@keyframes line{0%{transform:scaleX(1);transform-origin:right}45%{transform:scaleX(0);transform-origin:right}46%{transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+.rv{opacity:0;translate:0 48px;transition:opacity 1.4s var(--ease),translate 1.4s var(--ease)}
+.rv.in{opacity:1;translate:0 0}
 
 /* header */
-.note{background:var(--amber);font-family:var(--mono);font-size:11px;text-align:center;padding:6px 16px;letter-spacing:.03em}
-header.site{position:sticky;top:0;z-index:50;background:var(--white);color:var(--ink);border-bottom:1px solid #e6e4df}
-body.home header.site{position:absolute;left:0;right:0;top:27px;background:transparent;color:var(--white);border-bottom:0}
-.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;max-width:none;padding:0 clamp(16px,2vw,32px)}
-.menu{display:flex;gap:clamp(12px,1.6vw,28px);list-style:none;margin:0;padding:0}
-.menu a,.nav-right a.nl{font-size:14px;font-weight:500;text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
-.menu a:hover,.nav-right a.nl:hover,.menu a.on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
-.logo{display:block;width:96px;color:inherit;justify-self:center}
-.logo svg{display:block;width:100%;height:auto}
-.nav-right{display:flex;gap:20px;justify-content:flex-end;align-items:center}
-.nav-right .btn{padding:11px 14px;font-size:13px}
-.burger{display:none;background:none;border:1.5px solid currentColor;color:inherit;padding:8px 12px;font:500 13px var(--sans);text-transform:uppercase;justify-self:start}
-@media (max-width:1060px){
-  .nav{grid-template-columns:auto 1fr auto}
-  .burger{display:block}
-  .logo{grid-column:2}
-  .menu{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--white);color:var(--ink);padding:8px var(--pad) 24px;border-bottom:1px solid #e6e4df}
-  .menu.open{display:flex}
-  .menu a{display:block;font-size:28px;text-transform:none;padding:8px 0;letter-spacing:-.02em}
-  .nav-right a.nl{display:none}
-  .nav-right .btn{padding:9px 10px;font-size:12px}
-  .nav-right .btn::after{display:none}
-}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:22px max(6vw,16px);transition:background .6s,padding .6s,border-color .6s;border-bottom:1px solid transparent}
+header.small{background:rgba(12,11,20,.78);backdrop-filter:blur(14px);padding-block:12px;border-color:var(--hair)}
+.logo{display:grid;gap:6px;font:400 17px/1 var(--serif);letter-spacing:.02em}
+.logo i{display:flex;height:2px;width:100%;gap:3px}
+.logo i b{flex:1;background:var(--k);transition:flex .5s var(--ease)}
+.logo:hover i b{flex:.4}.logo:hover i b:nth-child(odd){flex:2}
+nav{display:flex;gap:30px;margin-left:auto}
+nav a{position:relative;font:400 14px var(--mono);color:#c9c5d6;padding:6px 0;transition:color .3s}
+nav a:hover{color:var(--ink)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+header .btn{min-height:40px;padding:0 20px}
+.burger{display:none;width:44px;height:44px;margin-left:auto}
+.burger span{display:block;width:22px;height:1px;margin:6px auto;background:var(--ink)}
+@media(max-width:1000px){nav{display:none}.burger{display:block}header .btn{display:none}}
 
-/* images (scene placeholders until the real photography arrives) */
-.img{position:relative;overflow:hidden;background:#111;isolation:isolate}
-.img>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.img::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.img .cap{position:absolute;left:14px;bottom:12px;z-index:2;color:rgba(255,255,255,.86)}
-.r-16x9{aspect-ratio:16/9}.r-4x5{aspect-ratio:4/5}.r-2x3{aspect-ratio:2/3}.r-3x4{aspect-ratio:3/4}.r-1{aspect-ratio:1}.r-21{aspect-ratio:2.2/1}.r-3x2{aspect-ratio:3/2}
+/* menu */
+.menu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:100px max(6vw,16px) 40px;display:flex;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.menu.open{opacity:1;visibility:visible}
+.menu a{display:flex;align-items:baseline;gap:16px;font:300 clamp(36px,8vw,64px)/1.15 var(--serif);border-bottom:1px solid var(--hair);padding:6px 0;transform:translateY(20px);opacity:0;transition:transform .8s var(--ease),opacity .8s,color .3s}
+.menu.open a{transform:none;opacity:1}
+.menu a small{font:400 13px var(--mono);color:var(--k)}
+.menu a:hover{color:var(--k)}
+.menu .x{position:absolute;top:18px;right:max(6vw,16px);width:44px;height:44px;font-size:28px;font-weight:200}
 
 /* hero */
-.hero{position:relative;height:clamp(600px,88vh,960px);color:var(--white)}
-.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
-.hero .slide.on{opacity:1;pointer-events:auto}
-.hero .img{position:absolute;inset:0}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,transparent 22%,transparent 45%,rgba(0,0,0,.65) 100%);z-index:1}
-.hero .copy{position:absolute;left:0;right:0;bottom:clamp(28px,4vw,56px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
-.hero .copy .side{display:grid;gap:18px;justify-items:start;max-width:320px}
-.hero .dots{position:absolute;right:var(--pad);top:120px;z-index:3;display:flex;gap:8px}
-.hero .dots button{width:36px;height:3px;border:0;background:rgba(255,255,255,.4);cursor:pointer;padding:0}
-.hero .dots button.on{background:#fff}
-@media (max-width:800px){.hero .copy{grid-template-columns:1fr}.hero{height:auto;min-height:640px}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:120px max(6vw,16px) 90px;overflow:hidden;isolation:isolate}
+.light{position:absolute;z-index:-1;inset:0;background:radial-gradient(560px circle at var(--mx,65%) var(--my,45%),color-mix(in srgb,var(--c) 16%,transparent),transparent 65%);transition:background 1.2s}
+.shot{--fx:50%;--fy:50%;position:absolute;z-index:-2;right:-4vw;top:50%;translate:0 -50%;width:min(118svh,74vw);aspect-ratio:1;margin:0;pointer-events:none;isolation:isolate;-webkit-mask-image:radial-gradient(circle closest-side,#000 22%,rgba(0,0,0,.75) 48%,rgba(0,0,0,.25) 75%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 22%,rgba(0,0,0,.75) 48%,rgba(0,0,0,.25) 75%,transparent 100%)}
+.shot>*{position:absolute;inset:0;margin:0}
+.shot .fr{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.6s var(--ease),transform 8s var(--ease)}
+.shot .fr.on{opacity:.9;transform:scale(1)}
+.shot .fr.soft{filter:blur(20px) brightness(.6)}
+.shot .fr.sharp{-webkit-mask-image:radial-gradient(circle closest-side,#000 30%,transparent 72%);mask-image:radial-gradient(circle closest-side,#000 30%,transparent 72%)}
+.shot .tint{mix-blend-mode:color;background:radial-gradient(circle 38vmin at var(--fx) var(--fy),var(--c),transparent 100%);opacity:0;transition:opacity 1s var(--ease)}
+.hero:hover .shot .tint,.shot.lit .tint{opacity:.38}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center;max-width:1320px;margin:0 auto;width:100%}
+.slide{grid-area:1/1;position:relative;z-index:2}
+.idx{grid-area:1/2;justify-self:end;align-self:end;position:relative;z-index:3;width:220px;margin-bottom:2vh}
+.slide{display:grid;gap:28px;max-width:760px}
+.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:300}
+.hero h1 .w{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .w span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
+.hero.on h1 .w span{transform:none}
+.hero p{margin:0;max-width:44ch;color:#c9c5d6;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.fade{opacity:0;transform:translateY(12px);transition:opacity 1s .45s,transform 1.2s .45s var(--ease)}
+.hero.on .fade{opacity:1;transform:none}
+.idx{list-style:none;padding:0;border-left:1px solid var(--hair)}
+.idx button{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;width:100%;text-align:left;padding:12px 0 12px 18px;position:relative;color:var(--mute);transition:color .4s}
+.idx button::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;background:var(--k);transform:scaleY(0);transition:transform .6s var(--ease)}
+.idx button:hover,.idx button[aria-current=true]{color:var(--ink)}
+.idx button[aria-current=true]::before{transform:scaleY(1)}
+.idx small{font:400 12px var(--mono);color:var(--k)}
+.idx span{font-size:16px}
+.idx button{text-shadow:0 1px 14px rgba(12,11,20,.95),0 0 2px rgba(12,11,20,.8)}
+.idx i{grid-column:1/-1;height:1px;background:var(--hair);overflow:hidden;display:block}
+.idx i b{display:block;height:100%;width:0;background:var(--k)}
+.idx button[aria-current=true] i b{animation:prog 7s linear forwards}
+@keyframes prog{to{width:100%}}
+.tc{position:fixed;left:max(6vw,16px);bottom:22px;z-index:45;font:400 13px var(--mono);color:var(--mute);display:flex;gap:12px;align-items:center;letter-spacing:.04em;mix-blend-mode:difference}
+.tc b{font-weight:500;color:var(--dir)}
+.rec{width:7px;height:7px;border-radius:50%;background:var(--dir);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.15}}
+.scrollcue{position:absolute;left:50%;bottom:26px;width:1px;height:56px;background:var(--hair);overflow:hidden}
+.scrollcue::after{content:"";position:absolute;inset:0;background:var(--c);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.slide,.shot,.idx{grid-area:auto}.shot{width:150vw;right:-55vw;top:30%;opacity:.6}.idx{width:100%;margin:0;background:none;backdrop-filter:none;padding:0;display:flex;overflow-x:auto;border-left:0;border-top:1px solid var(--hair);border-radius:0}.idx li{flex:0 0 160px}.idx button{padding:14px 12px 10px 0}.idx button::before{left:0;right:0;top:-1px;bottom:auto;height:1px;width:auto;transform:scaleX(0)}.idx button[aria-current=true]::before{transform:scaleX(1)}}
 
 /* numbers */
-.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
-.numbers b{display:block;font-weight:500;font-size:clamp(48px,5.6vw,92px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.numbers span{display:block;margin-top:10px}
-@media (max-width:900px){.numbers{grid-template-columns:repeat(2,1fr);row-gap:40px}}
+.nums .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));row-gap:56px}
+.num{padding:6px 28px 4px;border-left:1px solid var(--hair);position:relative;display:grid;gap:14px;align-content:start}
+.num::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:0;background:var(--k);transition:height 1.6s var(--ease)}
+.num.in::before{height:100%}
+.num b{display:block;font:200 clamp(48px,4.6vw,76px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.num span{font:400 13px var(--mono);color:var(--mute)}
+.note{font:400 13px var(--mono);color:var(--mute);opacity:.7;margin:36px 0 0}
+@media(max-width:520px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.num{padding-inline:16px}}
 
-/* two columns */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,120px)}
-@media (max-width:900px){.two{grid-template-columns:1fr}}
-.pillars{display:grid;grid-template-columns:1fr 1fr;gap:36px 32px;margin-top:40px}
-.pillars div{display:grid;gap:8px;align-content:start}
-.pillars p{font-size:15px}
-@media (max-width:600px){.pillars{grid-template-columns:1fr}}
+/* courses */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-bottom:70px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--hair);font:400 13px var(--mono);color:#c9c5d6;transition:border-color .4s,color .4s}
+.chips button:hover,.chips button[aria-pressed=true]{border-color:var(--k,var(--ink));color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 24px}
+.card{--rx:0deg;--ry:0deg;position:relative;display:flex;flex-direction:column;min-height:400px;padding:28px;border-radius:18px;background:var(--k);color:var(--bg);transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease);cursor:pointer}
+.card.hide{display:none}
+.card{--is:150px;--io:44px}
+.card svg{position:absolute;right:18px;top:calc(-1*var(--io));width:var(--is);height:var(--is);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.card svg.a{stroke:var(--k);clip-path:inset(0 0 calc(var(--is) - var(--io)) 0)}
+.card svg.b{stroke:var(--bg);clip-path:inset(var(--io) 0 0 0)}
+.card svg path,.card svg circle,.card svg rect,.card svg line{stroke-dasharray:400;stroke-dashoffset:0}
+.card:hover svg *{animation:draw 1.4s var(--ease)}
+@keyframes draw{from{stroke-dashoffset:400}}
+.card .tag{font:500 12px var(--mono);opacity:.75}
+.card h3{margin-top:auto;font-size:clamp(30px,2.6vw,38px);font-weight:400}
+.card p{margin:12px 0 26px;font-size:16px;font-weight:400;max-width:30ch;opacity:.85}
+.card .meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(12,11,20,.3);padding-top:16px;font:500 12px var(--mono)}
+.card .go{width:38px;height:38px;border-radius:50%;border:1px solid var(--bg);display:grid;place-items:center;font-size:16px;transition:background .4s,color .4s,transform .6s var(--ease)}
+.card:hover .go{background:var(--bg);color:var(--k);transform:rotate(-45deg)}
+.allc{margin-top:64px;text-align:center}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:1fr;gap:64px}.card{min-height:340px}.card{--is:120px;--io:36px}}
 
-/* gallery: generous, few sizes */
-.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
-.gallery figure{margin:0;display:grid;gap:8px}
-.gallery .w7{grid-column:span 7}.gallery .w5{grid-column:span 5}.gallery .w4{grid-column:span 4}.gallery .w8{grid-column:span 8}
-.gallery .img{height:clamp(220px,27vw,460px)!important;aspect-ratio:auto!important;min-height:0!important}
-@media (max-width:800px){.gallery>*{grid-column:span 6!important}.gallery .w7,.gallery .w8{grid-column:span 12!important}.gallery .img{height:200px!important}}
-.tabs{display:flex;gap:22px;flex-wrap:wrap}
-.tabs button{background:none;border:0;padding:0 0 3px;font:500 15px var(--sans);color:var(--gray);cursor:pointer;border-bottom:1.5px solid transparent}
-.tabs button.on,.tabs button:hover{color:inherit;border-bottom-color:currentColor}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px}
+.scrub{font:300 clamp(28px,3.2vw,44px)/1.25 var(--serif);margin:0;letter-spacing:-.01em}
+.scrub span{opacity:.14;transition:opacity .5s,color .8s}
+.scrub span.lit{opacity:1}
+.scrub span.k.lit{color:var(--c)}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin-top:64px}
+.pillar{border-top:1px solid var(--hair);padding-top:18px;position:relative}
+.pillar::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:40px;background:var(--k);transition:width .8s var(--ease)}
+.pillar:hover::before{width:100%}
+.pillar b{display:block;font:500 13px var(--mono);color:var(--k)}
+.pillar p{margin:8px 0 0;color:#c9c5d6;font-size:16px}
+@media(max-width:900px){.about .wrap{grid-template-columns:1fr;gap:40px}.pillars{grid-template-columns:1fr}}
 
-/* card rows: image, then title left / meta right (studio catalog pattern) */
-.cards{display:grid;gap:clamp(24px,2.4vw,40px) clamp(16px,1.8vw,28px)}
-.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1000px){.c3,.c4{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.c2,.c3{grid-template-columns:1fr}.c4{grid-template-columns:1fr 1fr;gap:28px 12px}.c4 .card .row{flex-direction:column;gap:2px}.c4 .card .row .gray{font-size:14px}.c4 .card p{font-size:13px}}
-.card{display:grid;gap:12px;text-decoration:none;align-content:start}
-.card .img{transition:opacity .25s}
-.card:hover .img{opacity:.88}
-.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.card .row .gray{font-size:clamp(18px,1.6vw,24px);white-space:nowrap}
-.card p{font-size:15px;color:var(--gray);max-width:44ch}
-.dark .card p{color:#a8a8a4}
+/* films */
+.ftrack{height:320vh;position:relative}
+.fsticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.fhead{padding:0 max(6vw,16px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;max-width:calc(1240px + 12vw);width:100%;margin:0 auto}
+.frow{display:flex;gap:56px;padding:90px max(6vw,16px) 0;will-change:transform}
+.film{flex:0 0 min(70vw,480px);position:relative}
+.film .yr{position:absolute;left:-4px;top:-78px;font:200 96px/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--k);opacity:.7;transition:opacity .6s,transform 1s var(--ease)}
+.film:hover .yr{opacity:1;transform:translateY(-8px)}
+.still{position:relative;aspect-ratio:16/9;overflow:hidden;clip-path:inset(0);transition:clip-path 1s var(--ease)}
+.still svg{display:block;width:100%;height:100%;transition:transform 1.4s var(--ease)}
+.film:hover .still{clip-path:inset(3% 2% round 14px)}
+.film:hover .still svg{transform:scale(1.08)}
+.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .6s}
+.play i{width:64px;height:64px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;font-style:normal;font-size:14px;color:#fff;backdrop-filter:blur(6px)}
+.film:hover .play{opacity:1}
+.film h3{font-size:28px;font-weight:400;margin-top:20px}
+.film small{font:400 13px var(--mono);color:var(--mute)}
+.film .ln{display:block;height:1px;background:var(--k);width:24px;margin-top:14px;transition:width .8s var(--ease)}
+.film:hover .ln{width:100%}
+.fbar{margin:48px auto 0;width:calc(100% - 2*max(6vw,16px));max-width:1240px;height:1px;background:var(--hair)}
+.fbar i{display:block;height:100%;width:0;background:var(--c);transition:background 1s}
+@media(max-width:700px){.ftrack{height:auto}.fsticky{position:static;height:auto;padding-block:90px}.frow{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;scrollbar-width:none}.film{scroll-snap-align:start}.fbar{display:none}}
 
-/* rails */
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,22vw,340px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail>*{scroll-snap-align:start}
-.arrows{display:flex;gap:20px}
-.arrows button{background:none;border:0;color:inherit;font-size:30px;line-height:1;cursor:pointer;padding:4px}
-.arrows button:hover{color:var(--amber)}
-.play{position:absolute;left:14px;top:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--ink);border:0;padding:8px 12px;font:500 12px var(--mono);text-transform:uppercase;cursor:pointer}
-.play::before{content:"";border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
-.bigplay{position:absolute;inset:0;margin:auto;z-index:3;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.95);border:0;cursor:pointer;display:grid;place-items:center}
-.bigplay::after{content:"";border-left:24px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:110px;gap:16px}
+.ph{position:relative;overflow:hidden;border-radius:14px;background:#15131f}
+.ph:nth-child(1){grid-column:span 5;grid-row:span 4}
+.ph:nth-child(2){grid-column:span 4;grid-row:span 2}
+.ph:nth-child(3){grid-column:span 3;grid-row:span 3}
+.ph:nth-child(4){grid-column:span 4;grid-row:span 2}
+.ph:nth-child(5){grid-column:span 3;grid-row:span 1}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.6s var(--ease)}
+.ph:hover svg{transform:scale(1.06)}
+.ph::after{content:"";position:absolute;inset:0;border:1px solid var(--k);border-radius:inherit;opacity:0;transition:opacity .6s}
+.ph:hover::after{opacity:1}
+.ph span{position:absolute;left:18px;bottom:14px;font:400 13px var(--mono);display:flex;gap:10px;align-items:center}
+.ph span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.ph:nth-child(n){grid-column:span 1;grid-row:span 1}.ph:nth-child(1){grid-column:span 2;grid-row:span 2}}
+
+/* services */
+.svc .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.panel{--mx:50%;--my:50%;position:relative;min-height:500px;border-radius:20px;border:1px solid var(--hair);padding:clamp(28px,4vw,52px);overflow:hidden;display:flex;flex-direction:column;gap:18px;isolation:isolate;transition:border-color .6s}
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--k) 22%,transparent),transparent 70%);opacity:0;transition:opacity .6s}
+.panel:hover{border-color:var(--k)}.panel:hover::before{opacity:1}
+.panel h2{font-size:clamp(38px,4.4vw,58px)}
+.panel p{margin:0;max-width:40ch;color:#c9c5d6}
+.panel .ico{width:72px;height:72px;fill:none;stroke:var(--k);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.gear{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.gear button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--hair);font:400 13px var(--mono);transition:border-color .4s,background .4s,color .4s}
+.gear button:hover{border-color:var(--k)}
+.gear button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:var(--bg)}
+.sel{font:400 13px var(--mono);color:var(--k);min-height:20px;margin:0}
+.panel .btn{--c:var(--k);align-self:start}
+.fest .btn{margin-top:auto}
+@media(max-width:900px){.svc .wrap{grid-template-columns:1fr}.panel{min-height:420px}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}
+.av{position:relative;aspect-ratio:1;border-radius:50%;background:#15131f;display:grid;place-items:end center;overflow:hidden}
+.av::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--k);transform:scale(.92);opacity:.5;transition:transform .9s var(--ease),opacity .6s}
+.person:hover .av::after{transform:scale(1);opacity:1}
+.av svg{width:64%;fill:none;stroke:#4a4660;stroke-width:1.2;transition:stroke .6s}
+.person:hover .av svg{stroke:var(--k)}
+.person b{display:block;margin-top:20px;font:400 22px var(--serif)}
+.person em{font:400 13px var(--mono);font-style:normal;color:var(--k)}
+.person p{margin:8px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* testimonials */
+.vrow{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.vrow::-webkit-scrollbar{display:none}
+.vid{flex:0 0 min(76vw,280px);scroll-snap-align:start;aspect-ratio:9/14;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--hair);background:linear-gradient(180deg,color-mix(in srgb,var(--k) 22%,#15131f),#0f0e18 70%);display:flex;flex-direction:column;justify-content:end;padding:22px;transition:border-color .6s,translate .8s var(--ease)}
+.vid:hover{border-color:var(--k);translate:0 -6px}
+.vid .pb{position:absolute;top:44%;left:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;border:1px solid var(--k);display:grid;place-items:center;font-size:13px;color:var(--k);transition:background .5s,color .5s,transform .8s var(--ease)}
+.vid:hover .pb{background:var(--k);color:var(--bg);transform:scale(1.1)}
+.vid b{font:400 20px var(--serif)}
+.vid small{font:400 12px var(--mono);color:var(--mute)}
+.vnav{display:flex;gap:8px}
+.vnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair);transition:border-color .4s}
+.vnav button:hover{border-color:var(--ink)}
 
 /* partners */
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.logos div{aspect-ratio:2.2/1;display:grid;place-items:center;background:var(--paper);color:var(--gray)}
-@media (max-width:800px){.logos{grid-template-columns:repeat(3,1fr)}}
-
-/* page header */
-.phead{padding:clamp(56px,7vw,112px) 0 clamp(32px,3.5vw,56px)}
-.phead .wrap{display:grid;gap:18px}
-.crumbs{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--gray)}
-.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
-
-/* full-bleed feature with info columns (course, film, locadora) */
-.feature{position:relative;color:var(--white)}
-.feature .img{height:clamp(520px,78vh,860px)}
-.feature .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72));z-index:1}
-.feature .info{position:absolute;left:0;right:0;bottom:clamp(28px,4vw,56px);z-index:2}
-.feature .info .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:32px;align-items:end}
-.feature h1{font-size:clamp(44px,5vw,88px)}
-.kv{display:grid;gap:14px}
-.kv div{display:grid;gap:2px}
-.kv b{font-weight:500;font-size:19px}
-@media (max-width:900px){.feature .info .wrap{grid-template-columns:1fr}.feature .img{height:auto;min-height:760px}}
-
-/* lists */
-.list{display:grid}
-.list>*{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid #dcdad5}
-.dark .list>*{border-top-color:#2c2c2c}
-.list .n{font-family:var(--mono);font-size:13px;color:var(--gray)}
-details.mod{border-top:1px solid #dcdad5}
-details.mod:last-child{border-bottom:1px solid #dcdad5}
-details.mod summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:baseline;padding:22px 0}
-details.mod summary::-webkit-details-marker{display:none}
-details.mod summary::after{content:"+";font-size:28px;line-height:1;grid-column:3;grid-row:1}
-details.mod[open] summary::after{content:"−"}
-details.mod summary .h{grid-column:2;font-size:14px;color:var(--gray)}
-details.mod ul{margin:0 0 26px 88px;padding:0;list-style:none;display:grid;gap:8px;font-size:17px}
-@media (max-width:600px){details.mod ul{margin-left:0}details.mod summary{grid-template-columns:44px 1fr auto}}
-
-/* plan */
-.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.plan figure{margin:0;display:grid;gap:14px}
-.plan figure p{font-size:15px;color:#a8a8a4}
-@media (max-width:900px){.plan{grid-template-columns:1fr 1fr}}
-
-/* schedule (same system as the Figma file) */
-.legend{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px}
-.legend span{display:flex;align-items:center;gap:8px;font-size:15px}
-.sw{width:14px;height:14px;display:inline-block}
-.sched{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.sess{padding:18px;display:grid;gap:4px;min-height:190px;align-content:start}
-.sess .d{font-size:56px;line-height:1;letter-spacing:-.05em;font-weight:500}
-.sess .t{font-size:17px;font-weight:500;line-height:1.2;margin-top:6px}
-.sess .m{display:flex;justify-content:space-between;margin-top:auto;padding-top:14px}
-.pres{background:var(--amber)}.onl{background:#9ad6f3}.set{background:var(--c-locadora)}
-.totals{display:flex;gap:32px;flex-wrap:wrap;margin-top:20px}
-@media (max-width:900px){.sched{grid-template-columns:repeat(2,1fr)}}
-
-/* forms */
-form.f{display:grid;gap:18px}
-.r2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:600px){.r2{grid-template-columns:1fr}}
-label{display:grid;gap:6px}
-label span{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--gray)}
-input,select,textarea{font:400 17px var(--sans);color:inherit;background:transparent;border:0;border-bottom:1.5px solid currentColor;padding:10px 0;border-radius:0}
-select option{color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--amber)}
-.ok{display:none;padding:14px 16px;background:var(--amber);color:var(--ink);font-size:15px}
-.ok.show{display:block}
-
-/* film */
-.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 32px}
-.sheet div{display:grid;gap:2px}
-.sheet b{font-weight:500;font-size:18px}
-@media (max-width:700px){.sheet{grid-template-columns:1fr 1fr}}
-.poster{display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:#fff}
-.poster>*:not(svg){position:relative;z-index:2}
-.poster .pt{font-size:clamp(36px,3.6vw,52px);line-height:.9;letter-spacing:-.04em;font-weight:500}
-
-/* equipment */
-.eq .img{background:#1a1a1a}
-.status{font-family:var(--mono);font-size:12px;text-transform:uppercase}
-.status.ok-s::before,.status.out::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#3fae2a}
-.status.out::before{background:var(--c-filmes)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,56px)}
-.steps div{display:grid;gap:10px;align-content:start}
-.steps .n{font-size:clamp(56px,5vw,88px);line-height:1;letter-spacing:-.05em}
-@media (max-width:800px){.steps{grid-template-columns:1fr}}
-.req{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,56px)}
-.req ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
-@media (max-width:800px){.req{grid-template-columns:1fr}}
-
-/* article */
-.article{max-width:740px;margin:0 auto;display:grid;gap:24px;font-size:19px;line-height:1.7}
-.article .pull{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:500}
-.article figure{margin:0}
-.article figcaption{margin-top:10px}
-.tags{display:flex;gap:10px;flex-wrap:wrap}
-.tags span{font-family:var(--mono);font-size:12px;text-transform:uppercase;padding:6px 10px;border:1px solid currentColor}
-
-/* contact */
-.clist{display:grid;gap:26px}
-.clist div{display:grid;gap:4px}
-.clist b{font-weight:500;font-size:clamp(20px,1.8vw,26px)}
+.partners{padding:60px 0;border-block:1px solid var(--hair);overflow:hidden}
+.partners p{margin:0 auto 26px;padding-inline:max(6vw,16px)}
+.mq{display:flex;gap:80px;width:max-content;animation:mq 40s linear infinite}
+.partners:hover .mq{animation-play-state:paused}
+.mq span{font:300 26px var(--serif);color:var(--mute);white-space:nowrap;transition:color .4s}
+.mq span:hover{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
 /* footer */
-footer.site{background:var(--ink);color:var(--white);padding:clamp(56px,6vw,96px) 0 32px}
-.fcols{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:32px}
-.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.fcols a{text-decoration:none;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em}
-.fcols a:hover{color:var(--amber)}
-.news{display:grid;gap:12px;align-content:start}
-.news form{display:flex;border:1px solid #fff}
-.news input{flex:1;border:0;padding:14px;color:#fff}
-.news button{white-space:nowrap;background:#fff;color:var(--ink);border:0;padding:0 18px;font:500 14px var(--sans);text-transform:uppercase;cursor:pointer}
-.fbig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;border-top:1px solid #333;margin-top:56px;padding-top:40px}
-.fbig .logo{width:clamp(180px,22vw,340px);justify-self:end;color:#fff}
-.fbottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;color:#8f8f8b}
-@media (max-width:900px){.fcols{grid-template-columns:1fr 1fr}.fbig{grid-template-columns:1fr}.fbig .logo{justify-self:start}}
+footer{padding:clamp(80px,10vw,140px) max(6vw,16px) 34px;background:var(--c);color:var(--bg);transition:background 1.4s var(--ease)}
+footer .big{display:inline-block;font:300 clamp(56px,10vw,150px)/.95 var(--serif);letter-spacing:-.02em}
+footer .big span{display:inline-block;transition:transform .8s var(--ease)}
+footer .big:hover span{transform:translateX(18px)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:80px;font-size:15px;font-weight:400}
+.fcols b{display:block;margin-bottom:12px;font:500 12px var(--mono);opacity:.7}
+.fcols a{display:block;padding:3px 0;width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease)}
+.fcols a:hover{background-size:100% 1px}
+.legal{margin-top:70px;padding-top:18px;border-top:1px solid rgba(12,11,20,.25);font:400 12px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt40{margin-top:40px}.mt64{margin-top:64px}
-.stack{display:grid;gap:20px;align-content:start}
-main{animation:in .4s ease}
-@keyframes in{from{opacity:.5}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:100;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1px solid var(--c);pointer-events:none;display:grid;place-items:center;font:500 11px var(--mono);color:var(--bg);transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),background .5s,border-color 1s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--ink);border-color:var(--ink)}
+.cur.hide{opacity:0}
+@media(hover:none){.cur{display:none}}
+
+/* side index */
+.side{position:fixed;right:22px;top:50%;translate:0 -50%;z-index:40;display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity .6s}
+.side.show{opacity:1}
+.side a{display:flex;align-items:center;justify-content:end;gap:10px;height:20px;font:400 12px var(--mono);color:var(--mute)}
+.side a span{opacity:0;transform:translateX(6px);transition:.5s var(--ease)}
+.side a:hover span,.side a.on span{opacity:1;transform:none}
+.side a i{width:14px;height:1px;background:var(--mute);transition:width .5s var(--ease),background .5s}
+.side a.on i{width:28px;background:var(--c)}
+@media(max-width:1180px){.side{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0}.hero h1 .w span,.fade{transform:none;opacity:1}.scrub span{opacity:1}}
 </style>
 </head>
 <body>
-<div class="note">Protótipo · textos, números, nomes e imagens são de exemplo e serão substituídos pelos reais</div>
-<header class="site">
-  <div class="nav">
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul class="menu" id="menu">
-      <li><a href="#cursos">Cursos</a></li>
-      <li><a href="#filmes">Filmes</a></li>
-      <li><a href="#talentos">Talentos</a></li>
-      <li><a href="#locadora">Locadora</a></li>
-      <li><a href="#blog">Blog</a></li>
-      <li><a href="http://www.febrafe.com" target="_blank" rel="noopener">Festival ↗</a></li>
-    </ul>
-    <a href="#inicio" class="logo" aria-label="Academia do Cinema, início" id="logo"></a>
-    <div class="nav-right"><a href="#contato" class="nl">Contato</a><a href="#curso-direcao" class="btn">Inscreva-se</a></div>
-  </div>
+<div class="cur hide" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#inicio" aria-label="Academia do Cinema, início">Academia do Cinema<i><b style="--k:var(--dir)"></b><b style="--k:var(--fot)"></b><b style="--k:var(--som)"></b><b style="--k:var(--mon)"></b><b style="--k:var(--rot)"></b><b style="--k:var(--pro)"></b></i></a>
+  <nav aria-label="Principal">
+    <a href="#cursos">Cursos</a><a href="#filmes">Filmes</a><a href="#servicos">Locadora</a><a href="#equipe">Talentos</a><a href="#servicos">Festival ↗</a><a href="#galeria">Blog</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="btn" href="#cursos">Inscreva-se</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
 </header>
-<main id="app"></main>
-<footer class="site">
-  <div class="wrap">
-    <div class="fcols">
-      <ul><li><a href="#cursos">Cursos</a></li><li><a href="#filmes">Filmes</a></li><li><a href="#talentos">Talentos</a></li><li><a href="#locadora">Locadora</a></li></ul>
-      <ul><li><a href="#blog">Blog</a></li><li><a href="http://www.febrafe.com" target="_blank" rel="noopener">Festival</a></li><li><a href="#contato">Contato</a></li></ul>
-      <ul><li><a href="#contato">Instagram</a></li><li><a href="#contato">YouTube</a></li><li><a href="#contato">LinkedIn</a></li></ul>
-      <div class="news"><span class="label">Receba a abertura de novas turmas</span><form data-form><label style="flex:1;display:flex"><span class="sr" style="position:absolute;left:-9999px">E-mail</span><input id="n-mail" type="email" placeholder="E-mail" required></label><button type="submit">Inscrever-se</button></form><div class="ok">E-mail registrado neste protótipo.</div></div>
-    </div>
-    <div class="fbig">
-      <p class="h2" style="max-width:14ch">Cinema se aprende fazendo.</p>
-      <a href="#inicio" class="logo" aria-label="Academia do Cinema" id="logo2"></a>
-    </div>
-    <div class="fbottom label"><span>© 2026 Academia do Cinema · Brasília, DF</span><span>Termos de uso · Privacidade</span></div>
+
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <button class="x" id="mclose" aria-label="Fechar menu">×</button>
+  <a href="#cursos" style="--k:var(--dir)">Cursos <small>inscrições</small></a>
+  <a href="#filmes" style="--k:var(--fot)">Filmes <small>catálogo</small></a>
+  <a href="#servicos" style="--k:var(--som)">Locadora <small>equipamentos</small></a>
+  <a href="#equipe" style="--k:var(--rot)">Talentos <small>profissionais</small></a>
+  <a href="#servicos" style="--k:var(--mon)">Festival <small>FEBRAFE ↗</small></a>
+  <a href="#contato" style="--k:var(--pro)">Contato <small>fale com a gente</small></a>
+</div>
+
+<nav class="side" id="side" aria-label="Seções da página">
+  <a href="#inicio"><span>Início</span><i></i></a>
+  <a href="#numeros"><span>Números</span><i></i></a>
+  <a href="#cursos"><span>Cursos</span><i></i></a>
+  <a href="#sobre"><span>Sobre</span><i></i></a>
+  <a href="#filmes"><span>Filmes</span><i></i></a>
+  <a href="#galeria"><span>Projetos</span><i></i></a>
+  <a href="#servicos"><span>Locadora e festival</span><i></i></a>
+  <a href="#equipe"><span>Equipe</span><i></i></a>
+  <a href="#depoimentos"><span>Depoimentos</span><i></i></a>
+</nav>
+
+<div class="tc" aria-hidden="true"><span class="rec"></span><b>REC</b><span id="tc">00:00:00:00</span></div>
+
+<main>
+<section class="hero" id="inicio" data-tint="fot">
+  <div class="light"></div>
+  <div class="hgrid">
+    <div class="slide" id="slide" aria-live="polite"></div>
+    <figure class="shot" id="shot" aria-hidden="true" style="margin:0"><div id="phs"></div><div class="tint"></div></figure>
+    <ul class="idx" id="idx" aria-label="Destaques"></ul>
   </div>
+  <span class="scrollcue" aria-hidden="true"></span>
+</section>
+
+<section class="band nums" id="numeros" aria-label="Números da Academia">
+  <div class="wrap">
+    <div class="num rv" style="--k:var(--dir)"><b data-n="1200">0</b><span>alunos formados</span></div>
+    <div class="num rv" style="--k:var(--fot)"><b data-n="48">0</b><span>cursos realizados</span></div>
+    <div class="num rv" style="--k:var(--som)"><b data-n="65">0</b><span>filmes produzidos</span></div>
+    <div class="num rv" style="--k:var(--mon)"><b data-n="9">0</b><span>anos de atuação</span></div>
+    <div class="num rv" style="--k:var(--pro)"><b data-n="22">0</b><span>projetos em circulação</span></div>
+  </div>
+  <p class="note wrap">Números ilustrativos, só para o layout. Serão trocados pelos dados reais.</p>
+</section>
+
+<section class="band" id="cursos" data-tint="dir">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="lbl">Cursos gratuitos</p><h2>Escolha por onde começar</h2><p class="lead">Cada área do audiovisual tem a sua cor, da sala de aula ao set.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar cursos por área"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="allc rv"><a class="link" href="#cursos">Ver todos os cursos</a></div>
+  </div>
+</section>
+
+<section class="band about" id="sobre" data-tint="rot">
+  <div class="wrap">
+    <div class="rv">
+      <p class="lbl">Sobre a Academia</p>
+      <h2>Cinema se aprende fazendo</h2>
+      <p class="lead">Cursos gratuitos com apoio de instituições públicas, focados na prática: quem entra na Academia sai com um filme feito.</p>
+      <p style="margin-top:28px"><a class="link" href="#contato">Conheça nossa história</a></p>
+    </div>
+    <div>
+      <p class="scrub" id="scrub">Formamos cineastas, técnicos e criadores do audiovisual. Aqui a aula acontece no set: cada turma escreve, filma, monta e lança o próprio filme, do roteiro à tela.</p>
+      <div class="pillars">
+        <div class="pillar rv" style="--k:var(--dir)"><b>Missão</b><p>Abrir as portas do cinema para quem quer contar histórias, sem custo para o aluno.</p></div>
+        <div class="pillar rv" style="--k:var(--fot)"><b>Visão</b><p>Ser referência em formação prática para o cinema de entretenimento e para a internet.</p></div>
+        <div class="pillar rv" style="--k:var(--som)"><b>Proposta pedagógica</b><p>Aulas com especialistas, set simulado e material didático próprio.</p></div>
+        <div class="pillar rv" style="--k:var(--mon)"><b>Prática</b><p>Todo curso termina em produção real, exibida no festival e no catálogo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="filmes" data-tint="fot">
+  <div class="ftrack" id="ftrack">
+    <div class="fsticky">
+      <div class="fhead"><div><p class="lbl" style="--k:var(--fot)">Filmes da Academia</p><h2>Feitos pelas turmas</h2></div><a class="link" href="#filmes">Ver catálogo completo</a></div>
+      <div class="frow" id="frow"></div>
+      <div class="fbar"><i id="fbar"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="galeria" data-tint="som">
+  <div class="wrap">
+    <div class="head rv"><div><p class="lbl" style="--k:var(--som)">Projetos em ação</p><h2>Do laboratório ao festival</h2></div><a class="link" href="#galeria">Ver no blog</a></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band svc" id="servicos" data-tint="mon">
+  <div class="wrap">
+    <div class="panel rv" style="--k:var(--som)">
+      <svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="26" width="40" height="28" rx="4"/><path d="M46 36l18-9v26l-18-9"/><circle cx="16" cy="15" r="9"/><circle cx="36" cy="15" r="9"/></svg>
+      <p class="lbl" style="--k:var(--som)">Locadora</p>
+      <h2>Equipamento para o seu projeto</h2>
+      <p>Câmeras, lentes, luz e áudio para alunos e realizadores tirarem o filme do papel. Escolha a categoria, veja as regras e peça sua reserva.</p>
+      <p class="sel" id="sel" aria-live="polite"></p>
+      <div class="gear" id="gear" role="group" aria-label="Categorias de equipamento"></div>
+      <a class="btn" href="#contato">Reservar equipamento</a>
+    </div>
+    <div class="panel fest rv" style="--k:var(--mon)">
+      <svg class="ico" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 62c-14-3-24-16-22-32 6 10 13 18 22 22M36 62c14-3 24-16 22-32-6 10-13 18-22 22"/><circle cx="36" cy="28" r="12"/><path d="M36 21l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg>
+      <p class="lbl" style="--k:var(--mon)">Festival</p>
+      <h2>FEBRAFE</h2>
+      <p>O festival que leva os filmes da Academia ao público, com mostras, premiações e encontros com realizadores.</p>
+      <a class="btn" href="#servicos">Ir para o FEBRAFE ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="equipe" data-tint="pro">
+  <div class="wrap">
+    <div class="head rv"><div><p class="lbl" style="--k:var(--pro)">Equipe e instrutores</p><h2>Quem ensina está no set</h2></div><a class="link" href="#equipe">Banco de talentos</a></div>
+    <div class="team" id="team"></div>
+    <p class="note">Nomes e funções de exemplo, até recebermos a equipe real.</p>
+  </div>
+</section>
+
+<section class="band" id="depoimentos" data-tint="dir">
+  <div class="wrap">
+    <div class="head rv"><div><p class="lbl">Depoimentos</p><h2>Quem passou por aqui</h2></div>
+      <div class="vnav"><button id="vprev" aria-label="Anterior">←</button><button id="vnext" aria-label="Próximo">→</button></div></div>
+    <div class="vrow" id="vrow" tabindex="0" aria-label="Vídeos de depoimentos"></div>
+    <p class="note">Espaços reservados para os vídeos reais dos alunos.</p>
+  </div>
+</section>
+
+<section class="partners" aria-label="Parceiros">
+  <p class="lbl">Parceiros, patrocinadores e instituições</p>
+  <div class="mq" id="mq"></div>
+</section>
+</main>
+
+<footer id="contato">
+  <a class="big" href="#cursos"><span>Bora fazer</span><br><span>cinema?</span></a>
+  <div class="fcols">
+    <div><b>Navegue</b><a href="#cursos">Cursos</a><a href="#filmes">Filmes</a><a href="#servicos">Locadora</a><a href="#equipe">Talentos</a><a href="#galeria">Blog</a></div>
+    <div><b>Contato</b><span>contato@academiadocinema.com.br</span><br><span>WhatsApp (00) 0000-0000</span></div>
+    <div><b>Endereço</b><span>A confirmar</span></div>
+    <div><b>Redes</b><a href="#contato">Instagram</a><a href="#contato">YouTube</a><a href="#contato">TikTok</a></div>
+  </div>
+  <div class="legal"><span>Academia do Cinema · cursos gratuitos com apoio de instituições públicas</span><span>Protótipo da página inicial, versão 5 · fotos ilustrativas Unsplash</span></div>
 </footer>
 
+<script src="js/lenis.min.js"></script>
 <script>
-/* ---------- logo ---------- */
-const LOGO=`<svg viewBox="0 0 443 243" aria-hidden="true"><g fill="currentColor"><rect width="379" height="18"/><rect y="225" width="379" height="18"/><rect width="18" height="243"/><rect x="361" width="18" height="49"/><rect x="361" y="188" width="18" height="55"/><text x="98" y="117" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="62">academia</text><text x="98" y="174" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="62">do cinema</text></g></svg>`;
-document.getElementById('logo').innerHTML=LOGO;document.getElementById('logo2').innerHTML=LOGO;
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=k=>`var(--${k})`;
 
-/* ---------- scene placeholders: painted film stills, swapped for real photos later ---------- */
-const PAL={amber:['#1b0f06','#6e3c12','#ffd38a'],blue:['#050a12','#14385a','#9bd6ff'],red:['#140405','#661009','#ff9a7a'],violet:['#0b0612','#401366','#dcb0ff'],green:['#05100a','#1d4a2c','#c2f5a8'],orange:['#170802','#7a2c06','#ffbb85'],gray:['#0c0c0d','#3b3b40','#efe9dd']};
-let SID=0;
-function scene(type,p='amber'){
-  const [a,b,c]=PAL[p]||PAL.amber;const id='s'+(SID++);const K='#070707';
-  const bg=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient><radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".45" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><linearGradient id="${id}b" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#${id}g)"/>`;
-  const person=(x,s=1)=>`<g transform="translate(${x} ${1000-560*s}) scale(${s})" fill="${K}"><circle cx="60" cy="55" r="48"/><path d="M0 560V200q0-80 60-80t60 80v360z"/></g>`;
-  let body='';
-  if(type==='set'){body=`<ellipse cx="1220" cy="300" rx="520" ry="360" fill="url(#${id}r)"/><rect x="1150" y="210" width="150" height="110" fill="${c}" opacity=".9"/><path d="M1225 320v680M1225 1000l-80 0M1225 1000l80 0" stroke="${K}" stroke-width="14"/>${person(300,1.05)}<g fill="${K}"><rect x="700" y="470" width="230" height="130" rx="10"/><rect x="930" y="500" width="90" height="70"/><rect x="760" y="430" width="60" height="44"/></g><path d="M815 600l-120 400M815 600l0 400M815 600l120 400" stroke="${K}" stroke-width="18"/>${person(1010,.95)}${person(1400,1.1)}<path d="M1450 470L1620 230" stroke="${K}" stroke-width="12"/>`}
-  if(type==='sala'){body=`<rect x="250" y="70" width="1100" height="470" fill="${c}" opacity=".92"/><ellipse cx="800" cy="300" rx="900" ry="520" fill="url(#${id}r)" opacity=".7"/>${[0,1,2].map(r=>Array.from({length:9},(_,i)=>`<g fill="${K}"><circle cx="${110+i*175+(r%2)*80}" cy="${650+r*120}" r="${38+r*8}"/><rect x="${55+i*175+(r%2)*80}" y="${690+r*120}" width="${110+r*16}" height="400" rx="40"/></g>`).join('')).join('')}`}
-  if(type==='projetor'){body=`<path d="M1500 170L0 260L0 980Z" fill="url(#${id}b)" opacity=".85"/><rect x="1420" y="120" width="180" height="120" fill="${K}"/><circle cx="1460" cy="180" r="34" fill="${c}"/>${Array.from({length:40},(_,i)=>`<circle cx="${(i*397)%1400+50}" cy="${(i*233)%600+280}" r="${1+i%3}" fill="${c}" opacity=".6"/>`).join('')}${[0,1].map(r=>Array.from({length:8},(_,i)=>`<g fill="${K}"><circle cx="${120+i*200+r*90}" cy="${780+r*110}" r="46"/><rect x="${60+i*200+r*90}" y="${825+r*110}" width="120" height="300" rx="40"/></g>`).join('')).join('')}`}
-  if(type==='claquete'){body=`<ellipse cx="1150" cy="250" rx="700" ry="500" fill="url(#${id}r)"/><g transform="rotate(-6 800 600)"><rect x="380" y="430" width="840" height="520" fill="${K}"/><rect x="380" y="340" width="840" height="90" fill="${K}"/>${Array.from({length:6},(_,i)=>`<path d="M${420+i*140} 340l70 0-60 90-70 0z" fill="${c}" opacity=".85"/>`).join('')}<g stroke="${c}" stroke-opacity=".55" stroke-width="5">${[540,640,740,840].map(y=>`<path d="M430 ${y}H1170"/>`).join('')}<path d="M800 540V940"/></g></g>`}
-  if(type==='retrato'){body=`<ellipse cx="1050" cy="380" rx="620" ry="520" fill="url(#${id}r)"/><g fill="${K}"><ellipse cx="800" cy="430" rx="190" ry="230"/><path d="M380 1000q40-330 420-330t420 330z"/><rect x="730" y="600" width="140" height="120"/></g><path d="M985 330q30 100-10 220" stroke="${c}" stroke-width="10" fill="none" opacity=".7"/>`}
-  if(type==='palco'){body=`<rect x="380" y="90" width="840" height="380" fill="${c}" opacity=".9"/><ellipse cx="800" cy="280" rx="800" ry="500" fill="url(#${id}r)" opacity=".8"/><rect x="0" y="560" width="1600" height="60" fill="${K}" opacity=".85"/>${Array.from({length:22},(_,i)=>`<circle cx="${i*76+20}" cy="${700+(i%3)*30}" r="40" fill="${K}"/>`).join('')}<rect y="730" width="1600" height="300" fill="${K}"/><path d="M420 700l20-150M1180 690l-25-160" stroke="${K}" stroke-width="22" stroke-linecap="round"/>`}
-  if(type==='equip'){body=`<ellipse cx="800" cy="420" rx="760" ry="520" fill="url(#${id}r)" opacity=".75"/><g fill="${K}"><rect x="420" y="330" width="560" height="380" rx="26"/><rect x="520" y="270" width="200" height="70" rx="10"/></g><circle cx="1110" cy="520" r="230" fill="${K}"/><circle cx="1110" cy="520" r="170" fill="${a}" stroke="${c}" stroke-opacity=".5" stroke-width="6"/><circle cx="1110" cy="520" r="90" fill="${K}"/><circle cx="1070" cy="480" r="26" fill="${c}" opacity=".75"/>`}
-  if(type==='aula'){body=`<rect x="160" y="120" width="760" height="430" fill="${c}" opacity=".88"/><ellipse cx="540" cy="330" rx="700" ry="460" fill="url(#${id}r)" opacity=".6"/>${person(1080,1)}<path d="M1150 560l220-120" stroke="${K}" stroke-width="20" stroke-linecap="round"/>${Array.from({length:5},(_,i)=>`<g fill="${K}"><circle cx="${140+i*230}" cy="800" r="54"/><rect x="${70+i*230}" y="855" width="140" height="200" rx="50"/></g>`).join('')}`}
-  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${body}</svg>`;
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.085,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60,duration:1.6})}}));}
+
+/* hero */
+const slides=[
+ {img:'img/hero-academia.jpg',k:'fot',kick:'Academia do Cinema',title:['Formando cineastas,','técnicos e criadores'],p:'Cursos gratuitos de cinema e audiovisual, com apoio de instituições públicas e um filme no fim de cada turma.',cta:'Ver cursos',nav:'Academia'},
+ {img:'img/hero-direcao.jpg',k:'dir',kick:'Próximo curso · inscrições abertas',title:['Direção de','curta-metragem'],p:'Do roteiro ao set: conduza atores, câmera e equipe em um curta de verdade.',cta:'Ver curso',nav:'Direção'},
+ {img:'img/hero-som.jpg',k:'som',kick:'Próximo curso · em breve',title:['Som direto','e desenho de som'],p:'Captação no set, microfonação e finalização sonora para cinema e internet.',cta:'Ver curso',nav:'Som'},
+ {img:'img/hero-roteiro.jpg',k:'rot',kick:'Próximo curso · em breve',title:['Roteiro para','cinema e séries'],p:'Da ideia ao roteiro final, com leitura em mesa e consultoria.',cta:'Ver curso',nav:'Roteiro'}
+];
+let cur=-1,timer;
+const slide=$('#slide'),hero=$('.hero'),idx=$('#idx');
+idx.innerHTML=slides.map((s,i)=>`<li><button style="--k:${V(s.k)}" aria-label="Destaque: ${s.nav}"><small>0${i+1}</small><span>${s.nav}</span><i><b></b></i></button></li>`).join('');
+const ibtn=$$('#idx button');
+$('#phs').innerHTML=slides.map(s=>`<div class="fr soft" style="background-image:url(${s.img})"></div><div class="fr sharp" style="background-image:url(${s.img})"></div>`).join('');
+const phs=$$("#phs .fr");
+function show(i){
+  if(i===cur)return;cur=(i+slides.length)%slides.length;const s=slides[cur];
+  root.style.setProperty('--c',V(s.k));
+  phs.forEach((p,j)=>p.classList.toggle('on',Math.floor(j/2)===cur));
+  hero.classList.remove('on');
+  setTimeout(()=>{
+    slide.innerHTML=`<p class="lbl fade">${s.kick}</p>
+      <h1>${s.title.map((w,j)=>`<span class="w"><span style="transition-delay:${j*.1}s">${w}</span></span>`).join('')}</h1>
+      <p class="fade">${s.p}</p>
+      <div class="acts fade"><a class="btn" href="#cursos">${s.cta}</a><a class="link" href="#sobre">Conheça a Academia</a></div>`;
+    void slide.offsetWidth;setTimeout(()=>hero.classList.add('on'),30);
+  },reduce?0:450);
+  ibtn.forEach((b,j)=>b.setAttribute('aria-current',j===cur));
+  clearTimeout(timer);if(!reduce)timer=setTimeout(()=>show(cur+1),7000);
 }
-const img=(type,p,ratio='',cap='',style='')=>`<div class="img ${ratio}"${style?` style="${style}"`:''}>${scene(type,p)}${cap?`<span class="cap label">${cap}</span>`:''}</div>`;
+idx.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(ibtn.indexOf(b))});
+const shot=$('#shot');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');const q=shot.getBoundingClientRect();shot.style.setProperty('--fx',(e.clientX-q.left)+'px');shot.style.setProperty('--fy',(e.clientY-q.top)+'px')});
+if(matchMedia('(hover:none)').matches)shot.classList.add('lit');
+show(0);
 
-/* ---------- example data ---------- */
+/* courses: line icons */
+const icons={
+ dir:'<path d="M20 60l14-36h12l14 36"/><path d="M26 46h28"/><path d="M62 24l18-8v40l-18-8z"/><path d="M80 28c6 4 6 16 0 20"/>',
+ rot:'<rect x="24" y="12" width="44" height="58" rx="3"/><path d="M34 28h24M34 38h24M34 48h14"/><path d="M70 64l10-36 6 2-10 36-6 2z"/>',
+ fot:'<rect x="14" y="36" width="50" height="34" rx="4"/><path d="M64 48l20-10v30L64 58"/><circle cx="28" cy="22" r="12"/><circle cx="52" cy="22" r="12"/><circle cx="39" cy="53" r="8"/>',
+ som:'<rect x="36" y="10" width="20" height="38" rx="10"/><path d="M26 38a20 20 0 0 0 40 0"/><path d="M46 58v16M34 74h24"/><path d="M76 30c4 6 4 14 0 20M82 24c8 10 8 22 0 32"/>',
+ mon:'<circle cx="28" cy="66" r="10"/><circle cx="60" cy="66" r="10"/><path d="M34 58l40-48M54 58L14 10"/><path d="M10 40h76" stroke-dasharray="3 6"/>',
+ pro:'<rect x="22" y="16" width="48" height="60" rx="3"/><rect x="36" y="10" width="20" height="12" rx="2"/><path d="M32 40l6 6 12-12M32 58h28"/>'
+};
 const courses=[
- {id:'direcao',name:'Direção Cinematográfica',s:'set',p:'amber',short:'Da decupagem à direção de elenco, com um curta realizado em equipe.',dur:'12 semanas',fmt:'Presencial + online',start:'09 mar',st:'Inscrições abertas'},
- {id:'fotografia',name:'Direção de Fotografia',s:'equip',p:'blue',short:'Luz, câmera e linguagem visual na prática de set.',dur:'10 semanas',fmt:'Presencial',start:'16 mar',st:'Inscrições abertas'},
- {id:'roteiro',name:'Roteiro para Cinema',s:'claquete',p:'gray',short:'Estrutura, personagem e diálogo até o tratamento final.',dur:'8 semanas',fmt:'Online',start:'06 abr',st:'Em breve'},
- {id:'montagem',name:'Montagem e Edição',s:'aula',p:'red',short:'Ritmo, corte e finalização para curtas e documentários.',dur:'8 semanas',fmt:'Presencial',start:'13 abr',st:'Em breve'},
- {id:'som',name:'Som para Cinema',s:'retrato',p:'violet',short:'Captação direta, edição de som e mixagem.',dur:'6 semanas',fmt:'Presencial',start:'04 mai',st:'Lista de espera'},
- {id:'producao',name:'Produção Audiovisual',s:'palco',p:'orange',short:'Orçamento, cronograma, ordem do dia e equipe.',dur:'8 semanas',fmt:'Presencial + online',start:'11 mai',st:'Lista de espera'}
+ {k:'dir',a:'Direção',t:'Direção de curta-metragem',d:'Conduza elenco e equipe e finalize um curta com a sua turma.',m:'Presencial · 12 semanas'},
+ {k:'rot',a:'Roteiro',t:'Roteiro para cinema e séries',d:'Da ideia ao roteiro final, com leitura em mesa e consultoria.',m:'Online · 8 semanas'},
+ {k:'fot',a:'Fotografia',t:'Direção de fotografia',d:'Câmera, lentes e luz na prática, em sets simulados.',m:'Presencial · 10 semanas'},
+ {k:'som',a:'Som',t:'Som direto e pós',d:'Captação, microfonação e mixagem para cinema e internet.',m:'Híbrido · 8 semanas'},
+ {k:'mon',a:'Montagem',t:'Montagem e edição',d:'Ritmo, corte e finalização do material das turmas.',m:'Online · 6 semanas'},
+ {k:'pro',a:'Produção',t:'Produção audiovisual',d:'Orçamento, cronograma e logística para tirar o filme do papel.',m:'Presencial · 8 semanas'}
 ];
+$('#cards').innerHTML=courses.map(c=>`<a class="card rv" href="#cursos" data-a="${c.k}" style="--k:${V(c.k)}"><svg class="a" viewBox="0 0 96 84" aria-hidden="true">${icons[c.k]}</svg><svg class="b" viewBox="0 0 96 84" aria-hidden="true">${icons[c.k]}</svg><span class="tag">${c.a}</span><h3>${c.t}</h3><p>${c.d}</p><div class="meta"><span>${c.m}</span><span class="go">→</span></div></a>`).join('');
+$('#chips').innerHTML=`<button aria-pressed="true" data-f="all">Todas</button>`+courses.map(c=>`<button aria-pressed="false" data-f="${c.k}" style="--k:${V(c.k)}">${c.a}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.a!==b.dataset.f));lenis?.resize();});
+$$('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*6+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*6+'deg')});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+});
+
+/* films */
 const films=[
- {id:'a-ultima-sessao',t:'A Última Sessão',y:2025,s:'sala',p:'amber',f:'Ficção · 15 min'},
- {id:'cidade-satelite',t:'Cidade Satélite',y:2025,s:'set',p:'blue',f:'Documentário · 22 min'},
- {id:'vermelho-cerrado',t:'Vermelho Cerrado',y:2024,s:'retrato',p:'red',f:'Suspense · 18 min'},
- {id:'fora-de-quadro',t:'Fora de Quadro',y:2024,s:'claquete',p:'gray',f:'Comédia · 12 min'},
- {id:'noite-em-plano-aberto',t:'Noite em Plano Aberto',y:2024,s:'projetor',p:'violet',f:'Drama · 20 min'},
- {id:'eixo',t:'Eixo',y:2023,s:'palco',p:'green',f:'Ficção científica · 16 min'},
- {id:'luz-de-servico',t:'Luz de Serviço',y:2023,s:'set',p:'orange',f:'Drama · 14 min'},
- {id:'plano-sequencia',t:'Plano-Sequência',y:2023,s:'retrato',p:'blue',f:'Ficção · 11 min'}
+ {t:'O último take',y:'2025',k:'fot',f:'Ficção · curta'},
+ {t:'Ruído branco',y:'2024',k:'som',f:'Suspense · curta'},
+ {t:'Cidade em claro',y:'2024',k:'mon',f:'Documentário'},
+ {t:'Vermelho domingo',y:'2023',k:'dir',f:'Drama · curta'},
+ {t:'Feed',y:'2023',k:'pro',f:'Websérie'},
+ {t:'Entre linhas',y:'2022',k:'rot',f:'Ficção · curta'}
 ];
-const team=[['Marina Souza','Direção','amber','Diretora de curtas premiados, conduz o laboratório de atores.'],['João Ribeiro','Fotografia','blue','15 anos de set em publicidade e longas.'],['Ana Lima','Som','violet','Som direto e mixagem, especialista em pós.'],['Rafael Costa','Produção','orange','Produtor executivo dos sets práticos.']];
-const talents=[['lucas-almeida','Lucas Almeida','Direção','amber'],['beatriz-nunes','Beatriz Nunes','Roteiro','gray'],['caio-mendes','Caio Mendes','Fotografia','blue'],['julia-prado','Júlia Prado','Arte','red'],['pedro-santos','Pedro Santos','Som','violet'],['larissa-faria','Larissa Faria','Produção','orange'],['tiago-rocha','Tiago Rocha','Montagem','green'],['camila-reis','Camila Reis','Assistência de direção','amber']];
-const posts=[
- {id:'bastidores-cidade-satelite',t:'Filmar a cidade às 5 da manhã',d:'02 nov 2026',tg:'Bastidores',s:'set',p:'blue',x:'Como a turma de Fotografia planejou a luz natural do documentário de conclusão.'},
- {id:'febrafe-2026',t:'Filmes da Academia no FEBRAFE',d:'24 out 2026',tg:'Festival',s:'palco',p:'amber',x:'Curtas produzidos em sala chegam à tela grande do festival.'},
- {id:'set-simulado',t:'Um dia de set simulado',d:'10 out 2026',tg:'Curso',s:'claquete',p:'orange',x:'Ordem do dia, claquete e café às 6h, passo a passo.'},
- {id:'roteiro-curta',t:'5 erros no primeiro roteiro de curta',d:'28 set 2026',tg:'Curso',s:'aula',p:'gray',x:'O que os instrutores mais corrigem nas primeiras versões.'}
-];
-const equipment=[['Câmeras','Blackmagic Pocket 6K Pro','Kit com 3 baterias e 2 cartões',1,'blue'],['Câmeras','Sony FX3','Corpo, cage e monitor 5"',0,'gray'],['Lentes','Kit prime 24 · 35 · 50 · 85 mm','Montagem EF, com follow focus',1,'amber'],['Iluminação','Kit 3 LEDs bicolor 60 W','Tripés, sombrinhas e softboxes',1,'orange'],['Áudio','Gravador Zoom F6','Com 2 lapelas sem fio',0,'violet'],['Áudio','Shotgun e vara boom','Com zeppelin e pelúcia',1,'green'],['Acessórios','Tripé com cabeça fluida','Até 8 kg',1,'gray'],['Acessórios','Slider 80 cm','Com manivela',1,'red']];
-const quotes=[['Carla M.','Direção','Saí do curso com um curta pronto e uma equipe.','amber'],['Diego F.','Fotografia','Aprendi a iluminar errando no set, com quem sabe.','blue'],['Renata P.','Roteiro','Meu roteiro mudou de verdade em oito semanas.','gray'],['Igor T.','Som','Nunca mais vou subestimar o som direto.','violet'],['Luana S.','Produção','A ordem do dia virou minha melhor amiga.','orange'],['Breno A.','Montagem','Entendi o corte como linguagem.','red']];
-
-/* ---------- shared blocks ---------- */
-const stitle=(title,right='',sub='')=>`<div class="stitle"><div class="left">${sub?`<span class="label">${sub}</span>`:''}<h2>${title}</h2></div>${right}</div>`;
-const arrows=id=>`<div class="arrows"><button aria-label="Anterior" data-rail="${id}" data-dir="-1">‹</button><button aria-label="Próximo" data-rail="${id}" data-dir="1">›</button></div>`;
-const videos=(id,list)=>`<div class="rail" id="${id}">${list.map((q,i)=>`<figure class="card" style="margin:0"><div style="position:relative">${img(['retrato','set','aula','retrato','palco','equip'][i%6],q[3],'r-3x4')}<button class="play" aria-label="Assistir depoimento de ${q[0]}">Assistir · 0${1+i%2}:${String(12+i*9).padStart(2,'0')}</button></div><div class="row"><h3>${q[0]}</h3><span class="gray" style="font-size:16px">${q[1]}</span></div><p>“${q[2]}”</p></figure>`).join('')}</div>`;
-const partners=(t='Parceiros e patrocinadores')=>`<section class="sec tight"><div class="wrap">${stitle(t)}<div class="logos">${[1,2,3,4,5,6].map(i=>`<div class="label">Logo ${String(i).padStart(2,'0')}</div>`).join('')}</div></div></section>`;
-const crumbs=c=>`<nav class="crumbs" aria-label="Você está em">${c.map((x,i)=>i<c.length-1?`<a href="#${x[1]}">${x[0]}</a> / `:`<span>${x[0]}</span>`).join('')}</nav>`;
-const phead=(title,lead,c)=>`<section class="phead"><div class="wrap">${crumbs(c)}<h1>${title}</h1>${lead?`<p class="lead gray">${lead}</p>`:''}</div></section>`;
-const tabs=(items,attr)=>`<div class="tabs" ${attr}>${items.map((t,i)=>`<button class="${i?'':'on'}" data-v="${t}">${t}</button>`).join('')}</div>`;
-
-/* ---------- pages ---------- */
-function home(){
-  const c=courses[0];
-  return `
-  <section class="hero" aria-label="Destaques">
-    <div class="slide on">${img('set','amber')}<div class="shade"></div>
-      <div class="copy wrap"><h1 class="display">Direção<br>Cinematográfica</h1>
-        <div class="side"><span class="label">Próxima turma · ${c.start} 2026 · ${c.dur}</span><p>Aulas, set prático e um curta realizado pela turma.</p><a href="#curso-direcao" class="btn solid">Inscreva-se</a></div></div></div>
-    <div class="slide">${img('sala','blue')}<div class="shade"></div>
-      <div class="copy wrap"><h1 class="display">Formando quem<br>faz cinema</h1>
-        <div class="side"><span class="label">Academia do Cinema · Brasília</span><p>Cineastas, técnicos e criadores do audiovisual.</p><a href="#cursos" class="btn solid">Ver cursos</a></div></div></div>
-    <div class="dots"><button class="on" aria-label="Destaque 1" data-s="0"></button><button aria-label="Destaque 2" data-s="1"></button></div>
-  </section>
-
-  <section class="sec"><div class="wrap"><div class="numbers">
-    ${[['480','alunos formados'],['36','cursos realizados'],['52','filmes produzidos'],['8','anos de atuação'],['14','projetos em circulação']].map(n=>`<div><b data-count="${n[0]}">${n[0]}</b><span class="label gray">${n[1]}</span></div>`).join('')}
-  </div></div></section>
-
-  <section class="sec dark"><div class="wrap two">
-    <div class="stack"><span class="label gray">Sobre a Academia</span><h2>Cinema se aprende fazendo.</h2>${img('aula','amber','r-3x2','Aula de direção · 2025','margin-top:20px')}</div>
-    <div class="stack" style="align-content:end"><p class="lead">A Academia do Cinema forma profissionais para todas as funções do set, com aulas conduzidas por quem trabalha no mercado e um filme ao fim de cada curso.</p>
-      <div class="pillars">${[['Missão','Preparar cineastas e técnicos para o mercado audiovisual.'],['Visão','Ser referência na formação para o cinema de entretenimento.'],['Pedagogia','Turmas que viram equipes, com funções que se alternam.'],['Prática','Cada turma roteiriza, filma e finaliza um curta.']].map(p=>`<div><span class="label gray">${p[0]}</span><p>${p[1]}</p></div>`).join('')}</div>
-      <a href="#contato" class="tlink mt24" style="width:max-content">Fale com a coordenação</a></div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    ${stitle('Projetos em ação',tabs(['Tudo','Aulas','Sets','Laboratório','Festival','Bastidores'],'id="gtabs"'))}
-    <div class="gallery" id="gallery">
-      ${[['w7','set','amber','Sets','r-16x9'],['w5','aula','blue','Aulas',''],['w4','equip','gray','Laboratório',''],['w8','palco','violet','Festival','r-21'],['w5','claquete','orange','Bastidores',''],['w7','sala','red','Festival','r-16x9']].map((g,i)=>`<figure class="${g[0]}" data-cat="${g[3]}">${img(g[1],g[2],g[4]||'','',g[4]?'':'height:100%;min-height:240px')}<figcaption class="label gray">${g[3]} · turma 202${4+i%2}</figcaption></figure>`).join('')}
-    </div>
-  </div></section>
-
-  <section class="sec paper"><div class="wrap">
-    ${stitle('Equipe e instrutores')}
-    <div class="cards c4">${team.map((t,i)=>`<div class="card">${img('retrato',t[2],'r-3x4')}<div class="row"><h3>${t[0]}</h3><span class="gray">${t[1]}</span></div><p>${t[3]}</p></div>`).join('')}</div>
-  </div></section>
-
-  <section class="sec dark"><div class="wrap">
-    ${stitle('Quem passou por aqui',arrows('rail-home'),'Depoimentos')}
-    ${videos('rail-home',quotes)}
-  </div></section>
-
-  <section class="sec amber"><div class="wrap two" style="align-items:end">
-    <h2 class="h1">A próxima turma começa em março.</h2>
-    <div class="stack" style="justify-items:start"><p class="lead">Direção Cinematográfica · 12 semanas · 20 vagas por turma.</p><a href="#curso-direcao" class="btn black">Garantir minha vaga</a></div>
-  </div></section>
-  ${partners()}`;
+const still=(f,i)=>`<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16141f"/><stop offset="1" stop-color="${getComputedStyle(root).getPropertyValue('--'+f.k)}" stop-opacity=".55"/></linearGradient></defs><rect width="160" height="90" fill="url(#g${i})"/><circle cx="${42+i*16}" cy="${36+(i%2)*6}" r="9" fill="none" stroke="${getComputedStyle(root).getPropertyValue('--'+f.k)}" stroke-width=".6"/><path d="M0 ${64-(i%3)*4} Q50 ${54+i*2} 90 ${62} T160 ${58}" fill="none" stroke="#efece6" stroke-opacity=".5" stroke-width=".4"/><path d="M${78+i*5} 70v-10" stroke="#efece6" stroke-width=".6"/></svg>`;
+$('#frow').innerHTML=films.map((f,i)=>`<a class="film" href="#filmes" style="--k:${V(f.k)}"><span class="yr" aria-hidden="true">${f.y}</span><div class="still">${still(f,i)}<span class="play"><i>▶</i></span></div><h3>${f.t}</h3><small>${f.f} · ${f.y}</small><span class="ln"></span></a>`).join('');
+const frow=$('#frow'),ftrack=$('#ftrack'),fbar=$('#fbar');
+function filmsScroll(){
+  if(innerWidth<=700)return;
+  const r=ftrack.getBoundingClientRect(),max=ftrack.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/max));
+  frow.style.transform=`translateX(${-p*Math.max(0,frow.scrollWidth-innerWidth)}px)`;
+  fbar.style.width=p*100+'%';
 }
 
-function cursos(){
-  return phead('Cursos','Cursos práticos para cada função do cinema. Todos terminam com um filme realizado pela turma.',[['Início','inicio'],['Cursos','cursos']])+`
-  <section class="sec tight" style="padding-top:0"><div class="wrap">
-    <div style="margin-bottom:32px">${tabs(['Todos','Presencial','Online','Inscrições abertas'],'data-filter="courses"')}</div>
-    <div class="cards c3" id="courses">${courses.map(c=>`<a class="card" href="#curso-${c.id}" data-tags="Todos|${c.fmt.includes('Presencial')?'Presencial':''}|${c.fmt.includes('nline')?'Online':''}|${c.st}">${img(c.s,c.p,'r-4x5','')}<span class="label" style="color:${c.st==='Inscrições abertas'?'var(--ink)':'var(--gray)'}">${c.st} · início ${c.start}</span><div class="row"><h3 class="h2" style="font-size:clamp(28px,2.6vw,40px)">${c.name}</h3></div><p>${c.short}</p><span class="tlink" style="width:max-content">Saiba mais e inscreva-se</span></a>`).join('')}</div>
-  </div></section>
-  <section class="sec dark"><div class="wrap">
-    ${stitle('Alunos de todos os cursos','','Depoimentos')}
-    <div class="cards c3">${quotes.slice(0,3).map((q,i)=>`<figure class="card" style="margin:0">${img(['aula','set','claquete'][i],q[3],'r-3x2')}<blockquote class="h3" style="margin:0">“${q[2]}”</blockquote><span class="label gray">${q[0]} · ${q[1]}</span></figure>`).join('')}</div>
-  </div></section>`;
+/* gallery */
+const gal=[['Aulas','dir'],['Sets de filmagem','fot'],['Laboratório','som'],['Festival','mon'],['Bastidores','pro']];
+const scene=(k,i)=>`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="r${i}" cx="${30+i*12}%" cy="30%" r="80%"><stop offset="0" stop-color="${getComputedStyle(root).getPropertyValue('--'+k)}" stop-opacity=".45"/><stop offset="1" stop-color="#15131f" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" fill="url(#r${i})"/><g fill="none" stroke="#efece6" stroke-opacity=".35" stroke-width=".7"><rect x="80" y="96" width="34" height="22" rx="3"/><path d="M114 102l14-7v24l-14-7"/><path d="M94 118l-12 50M100 118v50M106 118l12 50"/></g></svg>`;
+$('#gal').innerHTML=gal.map(([t,k],i)=>`<a class="ph rv" href="#galeria" style="--k:${V(k)}">${scene(k,i)}<span>${t}</span></a>`).join('');
+
+/* rental */
+const gear=[['Câmeras','câmeras de cinema e mirrorless'],['Lentes','lentes prime e zoom'],['Iluminação','LEDs, refletores e difusores'],['Áudio','gravadores, boom e lapelas'],['Acessórios','tripés, gimbal e monitores']];
+$('#gear').innerHTML=gear.map(([g],i)=>`<button aria-pressed="false" data-i="${i}">${g}</button>`).join('');
+$('#gear').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+  $$('#gear button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
+  $('#sel').textContent=on?`${gear[b.dataset.i][0]}: ${gear[b.dataset.i][1]}`:''});
+$$('.panel').forEach(p=>p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',e.clientX-r.left+'px');p.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+/* team */
+const team=[['Nome do instrutor','Direção','dir','Diretor de curtas e séries para streaming.'],['Nome da instrutora','Fotografia','fot','Diretora de fotografia de longas e publicidade.'],['Nome do instrutor','Som','som','Técnico de som direto e mixagem.'],['Nome da instrutora','Produção','pro','Produtora executiva de projetos incentivados.']];
+const face=`<svg viewBox="0 0 100 100"><circle cx="50" cy="40" r="17"/><path d="M16 100c3-24 17-36 34-36s31 12 34 36"/></svg>`;
+$('#team').innerHTML=team.map(([n,f,k,d])=>`<a class="person rv" href="#equipe" style="--k:${V(k)}"><div class="av">${face}</div><b>${n}</b><em>${f}</em><p>${d}</p></a>`).join('');
+
+/* testimonials */
+const vids=['dir','fot','som','rot','mon','pro'];
+$('#vrow').innerHTML=vids.map((k,i)=>`<div class="vid" style="--k:${V(k)}"><span class="pb">▶</span><b>Depoimento ${i+1}</b><small>Aluno(a) de ${courses.find(c=>c.k===k).a}</small></div>`).join('');
+const vrow=$('#vrow');
+$('#vprev').onclick=()=>vrow.scrollBy({left:-300,behavior:'smooth'});
+$('#vnext').onclick=()=>vrow.scrollBy({left:300,behavior:'smooth'});
+vrow.addEventListener('keydown',e=>{if(e.key==='ArrowRight')vrow.scrollBy({left:300,behavior:'smooth'});if(e.key==='ArrowLeft')vrow.scrollBy({left:-300,behavior:'smooth'})});
+
+/* partners */
+const ps=['Ministério da Cultura','Parceiro','Secretaria de Cultura','Parceiro','Lei de incentivo','Instituto parceiro','Parceiro'];
+$('#mq').innerHTML=[...ps,...ps].map(p=>`<span>${p}</span>`).join('');
+
+/* scrub */
+const sc=$('#scrub');
+sc.innerHTML=sc.textContent.split(' ').map(w=>`<span${/^(set|filme|tela)/i.test(w)?' class="k"':''}>${w}</span>`).join(' ');
+const words=[...sc.children];
+function scrub(){const r=sc.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.3)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))}
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.1+'s';io.observe(el)});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,n=+b.dataset.n,t0=performance.now(),dur=2200;
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),v=Math.round(n*(1-(1-p)**4));b.textContent=v.toLocaleString('pt-BR')+(p===1&&n>=100?'+':'');if(p<1)requestAnimationFrame(step)};
+  reduce?b.textContent=n.toLocaleString('pt-BR'):requestAnimationFrame(step)}),{threshold:.5});
+$$('[data-n]').forEach(b=>cio.observe(b));
+
+/* section tint: soft background shift between sections */
+const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)root.style.setProperty('--tint',`color-mix(in srgb,var(--${e.target.dataset.tint}) 14%,transparent)`)}),{rootMargin:'-45% 0px -45% 0px'});
+$$('[data-tint]').forEach(s=>tio.observe(s));
+
+/* scroll-driven: header, side index, timecode, films, scrub */
+const secs=$$('main section[id]'),links=$$('#side a'),hdr=$('header'),tc=$('#tc');
+function onScroll(){
+  const y=scrollY;hdr.classList.toggle('small',y>40);$('#side').classList.toggle('show',y>innerHeight*.6);
+  let id=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id});
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  const f=Math.floor(y/3),fr=f%24,s=Math.floor(f/24);
+  tc.textContent=`00:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}:${String(fr).padStart(2,'0')}`;
+  filmsScroll();scrub();
 }
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
-function curso(id){
-  const c=courses.find(x=>x.id===id)||courses[0];
-  const ses=[['09','mar','Abertura e linguagem','pres','4h'],['12','mar','Decupagem e storyboard','onl','2h'],['16','mar','Direção de atores I','pres','4h'],['19','mar','Aula com especialista','onl','2h'],['23','mar','Direção de atores II','pres','4h'],['28','mar','Set simulado','set','8h'],['04','abr','Pré-produção do curta','pres','4h'],['11','abr','Filmagem do curta','set','10h']];
-  const fm={pres:'Presencial',onl:'Online',set:'Set prático'};
-  return `
-  <section class="feature">${img(c.s,c.p)}<div class="shade"></div>
-    <div class="info"><div class="wrap">
-      <div class="stack"><span class="label">${c.st}</span><h1>${c.name}</h1></div>
-      <div class="kv"><div><span class="label">Início</span><b>${c.start} 2026</b></div><div><span class="label">Duração</span><b>${c.dur} · ${c.fmt}</b></div><div><span class="label">Vagas</span><b>20 por turma</b></div></div>
-      <a href="#inscricao" data-scroll="inscricao" class="btn solid">Inscreva-se</a>
-    </div></div>
-  </section>
-  <div class="wrap" style="padding-top:18px">${crumbs([['Início','inicio'],['Cursos','cursos'],[c.name,'curso-'+c.id]])}</div>
+/* menu */
+const menu=$('#menu'),bur=$('#burger');
+const setMenu=o=>{menu.classList.toggle('open',o);bur.setAttribute('aria-expanded',o);o?lenis?.stop():lenis?.start();if(o)$('#mclose').focus()};
+bur.onclick=()=>setMenu(true);$('#mclose').onclick=()=>setMenu(false);
+$$('.menu a').forEach((a,i)=>{a.style.transitionDelay=(i*.05)+'s';a.addEventListener('click',()=>setMenu(false))});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-  <section class="sec"><div class="wrap two">
-    <div class="stack"><span class="label gray">Sobre o curso</span><h2>${c.short}</h2></div>
-    <div class="stack"><p class="lead">O curso acompanha o caminho de um filme: da leitura do roteiro à decupagem, do ensaio com elenco ao set. Cada encontro termina com um exercício filmado.</p>
-      <div class="list mt24">${['Transformar um roteiro em plano de filmagem','Dirigir atores em cena e em ensaio','Conduzir uma equipe no set','Realizar e finalizar um curta-metragem'].map((o,i)=>`<div><span class="n">0${i+1}</span><span>${o}</span><span></span></div>`).join('')}</div></div>
-  </div></section>
-
-  <section class="sec tight" style="padding-top:0"><div class="wrap">
-    ${stitle('Quem já fez este curso','','Turmas anteriores')}
-    <div class="gallery">${[['w8','set','amber','r-16x9'],['w4','retrato','blue',''],['w4','retrato','orange',''],['w8','sala','gray','r-21']].map((g,i)=>`<figure class="${g[0]}">${img(g[1],g[2],g[3],'',g[3]?'':'height:100%;min-height:260px')}<figcaption class="label gray">Turma ${2022+i}</figcaption></figure>`).join('')}</div>
-  </div></section>
-
-  <section class="sec dark"><div class="wrap">
-    ${stitle('O que você vai viver','','Plano do curso')}
-    <div class="plan">${[['Produção de curta-metragem','A turma roteiriza, filma e finaliza um curta exibido em mostra.','sala','amber'],['Aulas com especialistas','Encontros com profissionais convidados do mercado.','aula','blue'],['Set simulado','Um dia inteiro de set com equipamento e funções reais.','claquete','orange'],['Material didático','Apostila, modelos de documentos e filmes de referência.','equip','gray']].map(p=>`<figure>${img(p[2],p[3],'r-4x5')}<h3>${p[0]}</h3><p>${p[1]}</p></figure>`).join('')}</div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    ${stitle('Conteúdo programático','<span class="label gray">4 módulos · 54h</span>')}
-    ${[['01','Linguagem e decupagem','3 aulas · 10h',['Plano, sequência e ponto de vista','Decupagem técnica','Storyboard e planta baixa']],['02','Direção de atores','3 aulas · 12h',['Leitura de mesa','Ensaio e marcação','Continuidade de interpretação']],['03','Set e equipe','2 aulas · 12h',['Funções do set','Ordem do dia','Set simulado']],['04','Curta-metragem','4 encontros · 20h',['Pré-produção','Filmagem','Montagem e exibição']]].map((m,i)=>`<details class="mod"${i?'':' open'}><summary><span class="label gray">${m[0]}</span><span class="h3">${m[1]}</span><span class="h">${m[2]}</span></summary><ul>${m[3].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}
-  </div></section>
-
-  <section class="sec paper"><div class="wrap">
-    ${stitle('Cronograma','','Datas dos encontros')}
-    <div class="legend"><span><i class="sw pres"></i>Presencial · 4h</span><span><i class="sw onl"></i>Online · 2h</span><span><i class="sw set"></i>Set prático · 8 a 10h</span></div>
-    <div class="sched">${ses.map(s=>`<div class="sess ${s[3]}"><span class="label">${s[1]} 2026</span><span class="d">${s[0]}</span><span class="t">${s[2]}</span><span class="m label"><span>${fm[s[3]]}</span><span>${s[4]}</span></span></div>`).join('')}</div>
-    <div class="totals label"><span>8 encontros</span><span>38h no total</span><span>4 presenciais · 2 online · 2 de set</span></div>
-  </div></section>
-
-  <section class="sec dark"><div class="wrap">
-    ${stitle('Alunos deste curso',arrows('rail-course'),'Depoimentos em vídeo')}
-    ${videos('rail-course',quotes.slice(0,5))}
-  </div></section>
-
-  <section class="sec" id="inscricao"><div class="wrap two">
-    <div class="stack"><span class="label gray">Local, data e horário</span><h2>Garanta sua vaga</h2>
-      <div class="clist mt24"><div><span class="label gray">Local</span><b>Sede da Academia do Cinema · Brasília, DF</b></div><div><span class="label gray">Datas</span><b>${c.start} a 18 mai 2026</b></div><div><span class="label gray">Horário</span><b>Seg. e qui. · 19h às 23h · Sábados de set: 8h às 18h</b></div><div><span class="label gray">Investimento</span><b>Valor e condições de pagamento</b></div></div></div>
-    <form class="f" data-form style="align-self:end">
-      <div class="r2"><label for="i-nome"><span>Nome completo</span><input id="i-nome" required></label><label for="i-mail"><span>E-mail</span><input id="i-mail" type="email" required></label></div>
-      <div class="r2"><label for="i-tel"><span>WhatsApp</span><input id="i-tel" inputmode="tel"></label><label for="i-exp"><span>Experiência com audiovisual</span><select id="i-exp"><option>Nenhuma</option><option>Já participei de sets</option><option>Trabalho na área</option></select></label></div>
-      <button type="submit" class="btn black" style="width:max-content">Enviar inscrição</button>
-      <div class="ok" role="status">Inscrição registrada neste protótipo. No site publicado, ela segue para a coordenação.</div>
-    </form>
-  </div></section>
-  ${partners('Parceiros deste curso')}`;
+/* cursor */
+const cu=$('.cur');let cx=-100,cy=-100,tx=-100,ty=-100;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;cu.classList.remove('hide');tx=e.clientX;ty=e.clientY;const t=e.target.closest('.card,.film,.vid');cu.classList.toggle('big',!!t);cu.textContent=t?(t.classList.contains('card')?'Ver curso':'Assistir'):''});
+document.addEventListener('pointerleave',()=>cu.classList.add('hide'));
+(function loop(){cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
 }
-
-function filmes(){
-  return phead('Filmes','Curtas realizados pelas turmas e exibidos em mostras e festivais.',[['Início','inicio'],['Filmes','filmes']])+`
-  <section class="sec tight" style="padding-top:0"><div class="wrap">
-    <div style="margin-bottom:32px">${tabs(['Todos','2025','2024','2023'],'data-filter="films"')}</div>
-    <div class="cards c4" id="films">${films.map(f=>`<a class="card" href="#filme-${f.id}" data-tags="Todos|${f.y}">${img(f.s,f.p,'r-2x3')}<div class="row"><h3>${f.t}</h3><span class="gray">${f.y}</span></div></a>`).join('')}</div>
-  </div></section>`;
-}
-function filme(id){
-  const f=films.find(x=>x.id===id)||films[0];
-  return `<section class="dark" style="padding-top:clamp(24px,3vw,48px)"><div class="wrap">
-    ${crumbs([['Início','inicio'],['Filmes','filmes'],[f.t,'filme-'+f.id]])}
-    <div style="position:relative;margin-top:18px">${img(f.s,f.p,'r-16x9')}<button class="bigplay" aria-label="Assistir ${f.t}"></button></div>
-    <div class="two sec" style="grid-template-columns:minmax(0,340px) minmax(0,1fr)">
-      <div class="img r-2x3 poster">${scene(f.s,f.p)}<span class="label">Academia do Cinema apresenta</span><div><div class="pt">${f.t}</div><p class="label mt16" style="opacity:.8">Direção Nome · Roteiro Nome · Fotografia Nome · ${f.y}</p></div></div>
-      <div class="stack" style="gap:40px">
-        <div class="stack"><span class="label gray">${f.y} · ${f.f}</span><h1>${f.t}</h1><p class="lead">Sinopse em até quatro linhas: quem é a personagem, o que ela quer e o que está em jogo, sem revelar o final.</p></div>
-        <div><div class="stitle" style="margin-bottom:24px"><span class="label">Ficha técnica</span></div><div class="sheet">${[['Direção','Nome Sobrenome'],['Roteiro','Nome Sobrenome'],['Produção','Academia do Cinema'],['Fotografia','Nome Sobrenome'],['Montagem','Nome Sobrenome'],['Som','Nome Sobrenome'],['Duração',f.f.split('·')[1]],['Formato','Digital · 2.39:1'],['Classificação','Livre']].map(r=>`<div><span class="label gray">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div>
-        <div class="two" style="gap:40px">
-          <div><div class="stitle" style="margin-bottom:20px"><span class="label">Premiações</span></div><div class="list">${['Seleção oficial · Mostra Faça! Filme! · FEBRAFE','Melhor fotografia · festival de exemplo'].map(a=>`<div style="grid-template-columns:1fr"><span>${a}</span></div>`).join('')}</div></div>
-          <div><div class="stitle" style="margin-bottom:20px"><span class="label">Créditos</span></div><div class="sheet" style="grid-template-columns:1fr 1fr">${[['Elenco','Nome · Nome · Nome'],['Assistência de direção','Nome'],['Direção de arte','Nome'],['Trilha','Nome']].map(r=>`<div><span class="label gray">${r[0]}</span><b style="font-size:16px">${r[1]}</b></div>`).join('')}</div></div>
-        </div>
-      </div>
-    </div>
-  </div></section>
-  <section class="sec"><div class="wrap">${stitle('Mais filmes','<a href="#filmes" class="tlink">Ver catálogo</a>')}
-    <div class="cards c4">${films.filter(x=>x.id!==f.id).slice(0,4).map(x=>`<a class="card" href="#filme-${x.id}">${img(x.s,x.p,'r-2x3')}<div class="row"><h3>${x.t}</h3><span class="gray">${x.y}</span></div></a>`).join('')}</div></div></section>`;
-}
-
-function locadora(){
-  return `<section class="feature">${img('equip','orange')}<div class="shade"></div><div class="info"><div class="wrap" style="grid-template-columns:minmax(0,1fr) auto">
-    <div class="stack"><span class="label">Locadora</span><h1>Equipamento de set para filmar já.</h1></div>
-    <a href="#pedido" data-scroll="pedido" class="btn solid">Fazer pedido</a></div></div></section>
-  <div class="wrap" style="padding-top:18px">${crumbs([['Início','inicio'],['Locadora','locadora']])}</div>
-  <section class="sec"><div class="wrap two">
-    <div class="stack"><span class="label gray">Por que existe</span><h2>Filmar não pode depender de ter câmera.</h2></div>
-    <p class="lead" style="align-self:end">A locadora dá acesso ao mesmo equipamento usado nos cursos, a preço acessível, para alunos, ex-alunos e produtoras independentes. Alunos matriculados têm condições especiais.</p>
-  </div></section>
-  <section class="sec tight" style="padding-top:0"><div class="wrap">
-    ${stitle('Catálogo',tabs(['Todos','Câmeras','Lentes','Iluminação','Áudio','Acessórios'],'data-filter="equip"'))}
-    <div class="cards c4" id="equip">${equipment.map(e=>`<div class="card eq" data-tags="Todos|${e[0]}">${img('equip',e[4],'r-1')}<span class="label gray">${e[0]}</span><div class="row"><h3>${e[1]}</h3></div><p>${e[2]}</p><span class="status ${e[3]?'ok-s':'out'}">${e[3]?'Disponível':'Locado até 20 nov'}</span></div>`).join('')}</div>
-  </div></section>
-  <section class="sec dark"><div class="wrap">
-    ${stitle('Como locar')}
-    <div class="steps">${[['Escolha e consulte','Envie o pedido com as datas de retirada e devolução.'],['Envie os documentos','A equipe confirma a disponibilidade e pede documentos e caução.'],['Retire e filme','Retirada na sede, com conferência do kit e orientação de uso.']].map((s,i)=>`<div><span class="n">0${i+1}</span><h3>${s[0]}</h3><p class="gray">${s[1]}</p></div>`).join('')}</div>
-    <div class="stitle mt64"><div class="left"><h2>Exigências</h2></div></div>
-    <div class="req">${[['Documentação',['Documento com foto','Comprovante de residência','CNPJ e contrato social, para produtoras']],['Caução',['Valor definido por equipamento','Devolvida na entrega do kit conferido']],['Termo de responsabilidade',['Assinado na retirada','Cobre danos, perdas e atrasos','Regras de uso e transporte']]].map(r=>`<div><h3>${r[0]}</h3><ul class="gray">${r[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-  </div></section>
-  <section class="sec" id="pedido"><div class="wrap two">
-    <div class="stack"><span class="label gray">Contato direto</span><h2>Monte seu pedido</h2><div class="clist mt24"><div><span class="label gray">WhatsApp da locadora</span><b>(61) 00000-0000</b></div><div><span class="label gray">E-mail</span><b>locadora@dominio.com.br</b></div><div><span class="label gray">Retirada</span><b>Seg. a sex. · 9h às 18h</b></div></div></div>
-    <form class="f" data-form style="align-self:end"><div class="r2"><label for="l-nome"><span>Nome ou produtora</span><input id="l-nome" required></label><label for="l-mail"><span>E-mail</span><input id="l-mail" type="email" required></label></div>
-      <label for="l-eq"><span>Equipamentos</span><textarea id="l-eq" rows="2" placeholder="Ex.: Blackmagic Pocket 6K, kit de lentes"></textarea></label>
-      <div class="r2"><label for="l-ret"><span>Retirada</span><input id="l-ret" type="date"></label><label for="l-dev"><span>Devolução</span><input id="l-dev" type="date"></label></div>
-      <button type="submit" class="btn black" style="width:max-content">Enviar pedido</button><div class="ok" role="status">Pedido registrado neste protótipo. No site publicado, ele segue para a equipe da locadora.</div></form>
-  </div></section>`;
-}
-
-function talentosPage(){
-  return phead('Talentos','Ex-alunos e profissionais formados pela Academia, prontos para o seu próximo set.',[['Início','inicio'],['Talentos','talentos']])+`
-  <section class="sec tight" style="padding-top:0"><div class="wrap">
-    <div style="margin-bottom:32px">${tabs(['Todas as funções','Direção','Roteiro','Fotografia','Som','Arte','Produção','Montagem'],'data-filter="talents"')}</div>
-    <div class="cards c4" id="talents">${talents.map(t=>`<a class="card" href="#talento-${t[0]}" data-tags="Todas as funções|${t[2]}">${img('retrato',t[3],'r-3x4')}<div class="row"><h3>${t[1]}</h3><span class="gray" style="font-size:16px">${t[2]}</span></div></a>`).join('')}</div>
-  </div></section>
-  <section class="sec violet"><div class="wrap two" style="align-items:end"><h2 class="h1">Precisa de equipe para um projeto?</h2><div class="stack" style="justify-items:start"><p class="lead">A coordenação indica profissionais por função, agenda e perfil do projeto.</p><a href="#contato" class="btn solid">Falar com a coordenação</a></div></div></section>`;
-}
-function talento(id){
-  const t=talents.find(x=>x[0]===id)||talents[0];
-  return `<section class="sec tight"><div class="wrap">${crumbs([['Início','inicio'],['Talentos','talentos'],[t[1],'talento-'+t[0]]])}
-    <div class="two mt40" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
-      ${img('retrato',t[3],'r-3x4')}
-      <div class="stack" style="gap:36px;align-content:end">
-        <div class="stack"><span class="label gray">${t[2]}</span><h1>${t[1]}</h1><p class="lead">Mini bio: formação na Academia, funções que exerce, tipo de projeto em que atua e o que busca agora.</p></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#talento-${t[0]}" class="btn">Currículo PDF</a><a href="#talento-${t[0]}" class="btn">Portfólio</a><a href="#contato" class="btn black">Contratar</a></div>
-      </div>
-    </div></div></section>
-  <section class="sec dark"><div class="wrap">${stitle('Videoreel')}<div style="position:relative">${img('set',t[3],'r-21')}<button class="bigplay" aria-label="Assistir videoreel de ${t[1]}"></button></div></div></section>
-  <section class="sec"><div class="wrap">${stitle('Filmes da Academia','','Participações')}<div class="cards c4">${films.slice(0,4).map(f=>`<a class="card" href="#filme-${f.id}">${img(f.s,f.p,'r-2x3')}<div class="row"><h3>${f.t}</h3><span class="gray">${f.y}</span></div><p>${t[2]}</p></a>`).join('')}</div></div></section>`;
-}
-
-function blog(){
-  const [p,...r]=posts;
-  return phead('Blog','Notícias, bastidores e festival.',[['Início','inicio'],['Blog','blog']])+`
-  <section class="sec tight" style="padding-top:0"><div class="wrap">
-    <a class="card two" href="#artigo-${p.id}" style="align-items:end;margin-bottom:clamp(48px,5vw,80px)">${img(p.s,p.p,'r-3x2')}<div class="stack"><span class="label gray">${p.tg} · ${p.d}</span><h2>${p.t}</h2><p class="lead gray">${p.x}</p><span class="tlink" style="width:max-content">Ler matéria</span></div></a>
-    <div class="cards c3">${r.map(x=>`<a class="card" href="#artigo-${x.id}">${img(x.s,x.p,'r-3x2')}<span class="label gray">${x.tg} · ${x.d}</span><h3>${x.t}</h3><p>${x.x}</p></a>`).join('')}</div>
-  </div></section>`;
-}
-function artigo(id){
-  const p=posts.find(x=>x.id===id)||posts[0];
-  return `<section class="sec tight"><div class="wrap">
-    <div class="article">${crumbs([['Início','inicio'],['Blog','blog'],[p.tg,'blog']])}<span class="label gray">${p.tg} · ${p.d} · 5 min de leitura</span><h1>${p.t}</h1><p class="lead gray">${p.x}</p></div>
-    <div class="mt40">${img(p.s,p.p,'r-21')}</div>
-    <div class="article mt64">
-      <p>Primeiro parágrafo da matéria: o que aconteceu, quando e quem participou. Os textos do blog seguem o tom da Academia, próximo e direto, com detalhes de set que só quem estava lá conhece.</p>
-      <p>Segundo parágrafo com contexto: o curso, a turma, o desafio técnico ou artístico e as decisões tomadas pela equipe.</p>
-      <p class="pull">“Filmar às 5 da manhã foi a única forma de ter a cidade vazia e a luz que a gente queria.”</p>
-      <h2 class="h3" style="font-size:32px">Como foi o set</h2>
-      <p>Relato do dia de filmagem, equipamentos usados e o papel de cada função.</p>
-      <figure>${img('claquete','gray','r-3x2')}<figcaption class="label gray">Legenda da foto com nomes e funções no set.</figcaption></figure>
-      <p>Fechamento com o próximo passo: exibição, festival ou abertura de turma.</p>
-      <div class="tags">${['Curso','Bastidores','Festival','Fotografia'].map(t=>`<span>${t}</span>`).join('')}</div>
-    </div></div></section>`;
-}
-function contato(){
-  return phead('Contato','Dúvidas sobre cursos, locação, parcerias ou imprensa.',[['Início','inicio'],['Contato','contato']])+`
-  <section class="sec tight" style="padding-top:0"><div class="wrap two">
-    <div class="stack" style="gap:40px">
-      <div class="clist"><div><span class="label gray">E-mail institucional</span><b>contato@dominio.com.br</b></div><div><span class="label gray">Telefone e WhatsApp</span><b>(61) 00000-0000</b></div><div><span class="label gray">Endereço</span><b>Endereço da sede · Brasília, DF</b></div><div><span class="label gray">Redes</span><b>Instagram · YouTube · LinkedIn</b></div></div>
-      ${img('sala','gray','r-16x9','Mapa da sede (opcional)')}
-    </div>
-    <form class="f" data-form style="align-self:start">
-      <div class="r2"><label for="c-nome"><span>Nome</span><input id="c-nome" required></label><label for="c-mail"><span>E-mail</span><input id="c-mail" type="email" required></label></div>
-      <label for="c-ass"><span>Assunto</span><select id="c-ass"><option>Cursos</option><option>Locadora</option><option>Talentos e contratação</option><option>Parcerias e patrocínio</option><option>Imprensa</option></select></label>
-      <label for="c-msg"><span>Mensagem</span><textarea id="c-msg" rows="5"></textarea></label>
-      <button type="submit" class="btn black" style="width:max-content">Enviar mensagem</button><div class="ok" role="status">Mensagem registrada neste protótipo. No site publicado, ela chega ao e-mail institucional.</div>
-    </form>
-  </div></section>`;
-}
-
-/* ---------- router ---------- */
-const routes={inicio:home,cursos,filmes,locadora,talentos:talentosPage,blog,contato};
-const app=document.getElementById('app');let timer;
-function render(){
-  const h=(location.hash||'#inicio').slice(1);
-  if(['inscricao','pedido'].includes(h))return;
-  let html,area=h;
-  if(routes[h])html=routes[h]();
-  else if(h.startsWith('curso-')){html=curso(h.slice(6));area='cursos'}
-  else if(h.startsWith('filme-')){html=filme(h.slice(6));area='filmes'}
-  else if(h.startsWith('talento-')){html=talento(h.slice(8));area='talentos'}
-  else if(h.startsWith('artigo-')){html=artigo(h.slice(7));area='blog'}
-  else{html=home();area='inicio'}
-  SID=0;app.innerHTML=html;
-  document.body.classList.toggle('home',area==='inicio');
-  document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+area));
-  document.getElementById('menu').classList.remove('open');
-  window.scrollTo(0,0);bind();
-}
-function bind(){
-  clearInterval(timer);
-  const slides=[...document.querySelectorAll('.hero .slide')],dots=[...document.querySelectorAll('.hero .dots button')];
-  if(slides.length){let i=0;const go=n=>{i=n;slides.forEach((s,k)=>s.classList.toggle('on',k===n));dots.forEach((d,k)=>d.classList.toggle('on',k===n))};
-    dots.forEach(d=>d.onclick=()=>go(+d.dataset.s));
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go((i+1)%slides.length),7000);}
-  const counters=[...document.querySelectorAll('[data-count]')];
-  if(counters.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const run=el=>{const end=+el.dataset.count,dur=1800,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(end*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-    counters.forEach(el=>el.textContent='0');
-    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);run(x.target)}}),{threshold:.5});
-    counters.forEach(el=>io.observe(el));
-  }
-  document.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.rail);r.scrollBy({left:+b.dataset.dir*r.clientWidth*.8,behavior:'smooth'})});
-  document.querySelectorAll('form[data-form]').forEach(f=>f.onsubmit=e=>{e.preventDefault();(f.querySelector('.ok')||f.parentElement.querySelector('.ok')).classList.add('show')});
-  document.querySelectorAll('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'})});
-  const gt=document.getElementById('gtabs');
-  if(gt)gt.onclick=e=>{const b=e.target.closest('button');if(!b)return;gt.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#gallery figure').forEach(f=>f.style.display=(b.dataset.v==='Tudo'||f.dataset.cat===b.dataset.v)?'':'none')};
-  document.querySelectorAll('[data-filter]').forEach(t=>t.onclick=e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#'+t.dataset.filter+'>*').forEach(c=>c.style.display=c.dataset.tags.split('|').includes(b.dataset.v)?'':'none')});
-}
-const burger=document.getElementById('burger');
-burger.onclick=()=>{const m=document.getElementById('menu');m.classList.toggle('open');burger.setAttribute('aria-expanded',m.classList.contains('open'))};
-window.addEventListener('hashchange',render);render();
 </script>
 </body>
 </html>
